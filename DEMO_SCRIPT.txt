@@ -1,0 +1,15 @@
+PROPOSED 16-MINUTE TEAM VIDEO — RECORD THE ACTUAL WORK; DO NOT CLAIM THIS IS A VIDEO
+00:00–01:00 Shared introduction, four members, assigned variant, application launch.
+01:00–04:30 Member 1: actual commits; architecture and request extraction;
+             run missing-detail and multiple-request cases; explain a real issue.
+04:30–08:00 Member 2: actual commits; tools, confirmation, idempotency;
+             run a booking and failure-recovery case; explain a real issue.
+08:00–11:30 Member 3: actual commits; consent, memory and privacy;
+             restart on three dates, update and forget; explain a real issue.
+11:30–15:00 Member 4: actual commits; evaluation and assigned challenge;
+             run an edge case and trace a report number to the log.
+15:00–16:00 Shared limitations, results and wrap-up.
+Each member owns code AND testing and reviews another member's work.
+Roles above are suggestions only; final matrix must reflect actual contributions.
+Record in BITS Prayogshala, add screenshots, upload to Microsoft Stream and verify
+faculty access. Put the final working link and per-person timestamps in the report.

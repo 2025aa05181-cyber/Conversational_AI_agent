@@ -1,0 +1,127 @@
+GROUP 109 — PROPOSED COMPONENT OWNERSHIP AND AUTHENTIC CONTRIBUTION WORKFLOW
+
+This is a proposal, not evidence that anyone has completed these contributions.
+Much of the starter was AI-assisted. Each person must understand, review,
+develop and test their component and disclose meaningful AI assistance.
+
+1. K M HEMALAKSHMI — 2025aa05284
+   Branch suggestion: feature/request-understanding
+   Files: sm/contracts.py, sm/nlu.py, language.py, prompts/*.txt,
+          tests/test_understanding.py.
+   Own: request schema, prompts, compact output expansion, JSON validation,
+        grounding missing slots, English/Hinglish understanding/confirmations.
+   Work to do personally: inspect a real failure, explain the safe recovery,
+        evaluate a prompt change on development cases, add an original case,
+        keep the separate validation set untouched.
+   Test command: python3 -m unittest tests.test_understanding -v
+   Review: Ayan's memory/privacy PR.
+   Video: 01:00–04:30, own commit/PR -> design -> live test -> solved problem.
+
+2. BHASKARA VENKATESH — 2025aa05181 — TEAM LEADER
+   Branch suggestion: feature/agent-and-tools
+   Files: sm/agent.py, sm/storage.py, sm/cli.py, servicemate.py,
+          tests/test_actions.py.
+   Own: bounded reactive loop, availability/booking/cancellation/tickets,
+        action confirmation, ownership rules, transactions and receipts.
+   Work to do personally: review crash/retry behavior and availability races,
+        verify one fix or add a justified improvement/test, run safe changes.
+   Test command: python3 -m unittest tests.test_actions -v
+   Review: Sujoy's evaluation/report PR.
+   Video: 04:30–08:00, own commit/PR -> design -> live test -> solved problem.
+   Leader also handles small shared scaffold and final integration; leadership
+   alone does not replace substantial technical contribution.
+
+3. AYAN DEBNATH — 2025aa05937
+   Branch suggestion: feature/state-and-memory
+   Files: sm/memory.py, tests/test_memory.py, bench_memory.py.
+   Own: persisted conversation state, consented facts, relevance/recency,
+        context strategies, replacement, scoped privacy and forgetting.
+   Work to do personally: inspect all stored copies, verify deletion after
+        restart, assess memory trade-offs and add an original privacy test.
+   Test command: python3 -m unittest tests.test_memory -v
+   Review: Hemalakshmi's request-validation PR.
+   Video: 08:00–11:30, own commit/PR -> design -> live test -> solved problem.
+
+4. SUJOY SAHA — 2025ab05083
+   Branch suggestion: feature/evaluation-and-evidence
+   Files: sm/audit.py, tests/test_integration.py, evaluate.py, experiments.py,
+          run_checks.py, bench_routing.py, review_replies.py, cost.py,
+          monthly_estimate.py, build_report.py, demo.py, demo_natural.py,
+          data/*, evidence/*, reports/*, TEST_PLAN.txt, quality_review.csv,
+          validate_submission.py, package_draft.py.
+   Own: reproducible experiments, metrics, log privacy, model/temperature
+        comparison, paired language analysis, cost and integrated evidence.
+   Work to do personally: reproduce a run, trace a table to a UUID/case,
+        audit metric denominators, add/check an independent integration case,
+        review the report's limitations and measurement assumptions.
+   Test command: python3 -m unittest tests.test_integration -v
+   Also: python3 run_checks.py and the benchmark commands in README.md.
+   Review: Bhaskara's transactional tool PR.
+   Video: 11:30–15:00, own commit/PR -> design -> live test -> solved problem.
+
+Shared video: 00:00–01:00 launch/introduction; 15:00–16:00 wrap-up. That leaves
+exactly 3.5 minutes for each member. These are planned slots, not final timestamps.
+
+HOW TO AVOID ONE PERSON COMMITTING ALL THE CODE
+
+A. Create a NEW separate private project repository; grant team/faculty access.
+   Do not use the unrelated faw-datamodel-transformation repository.
+   The initial leader commit may contain only a small shared scaffold:
+   README.md, .gitignore, requirements.txt, .env.example, config.json, team.json,
+   sm/__init__.py, tests/__init__.py and tests/support.py. No need for one
+   initial commit containing the whole implementation.
+
+B. Give every member the full working-draft ZIP as a local reference. Each
+   member clones the new repository, creates their own branch, and copies
+   the draft into that local clone to run the integrated system. Untracked
+   dependencies may be present locally while component branches are assembled.
+   They then review, change and test their own component.
+
+C. Each member stages ONLY their agreed files, commits using their OWN normal
+   Git identity/GitHub account, and opens their OWN PR. Examples (run personally):
+
+   Hemalakshmi:
+     git switch -c feature/request-understanding
+     git add sm/contracts.py sm/nlu.py language.py prompts tests/test_understanding.py
+     git commit -m "Implement and verify structured English/Hinglish requests"
+
+   Bhaskara:
+     git switch -c feature/agent-and-tools
+     git add sm/agent.py sm/storage.py sm/cli.py servicemate.py tests/test_actions.py
+     git commit -m "Implement and verify confirmed transactional service actions"
+
+   Ayan:
+     git switch -c feature/state-and-memory
+     git add sm/memory.py tests/test_memory.py bench_memory.py
+     git commit -m "Implement and verify persistent scoped memory and forgetting"
+
+   Sujoy:
+     git switch -c feature/evaluation-and-evidence
+     git add sm/audit.py tests/test_integration.py evaluate.py run_checks.py
+     git commit -m "Implement and verify reproducible evaluation and integration"
+   Sujoy should also stage the remaining agreed evaluation/report files in
+   subsequent meaningful commits. Avoid 'git add .' in an assembled local copy.
+   Commit messages must describe what the member actually did.
+
+D. Components depend on one another. Review PRs together and integrate them
+   on a temporary integration branch before final main. For a strict incremental
+   merge, contracts first; memory next; extraction next; actions/UI next;
+   evaluation last. The understanding owner may split contracts and extraction
+   into two PRs. An isolated partial project is not expected to launch until
+   dependencies are integrated. Run the complete suite on the integrated tree.
+
+E. Each assigned reviewer inspects the code and leaves a substantive review.
+   The actual owner fixes issues in their branch. A leader can merge PRs while
+   retaining the original authors; avoid converting everything into one final
+   manually authored upload. Keep authentic readable history and exact PR links.
+
+F. Contribution is assessed by substance, not number of commits. Uploading an
+   untouched generated file is weaker evidence than explaining, testing and
+   improving a real component. Do not backdate work, impersonate accounts or
+   invent claims. The report's AI-assistance disclosure remains necessary.
+
+G. Fill team.json only after actual work: owned_component, test_activity,
+   reviewed_work, commits and final video_timestamps. Rebuild the report.
+   Tag assignment-1 after integration/review and archive the tagged tree.
+
+NO GIT COMMITS OR PRS WERE CREATED BY THIS PREPARATION SCRIPT.

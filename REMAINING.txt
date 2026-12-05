@@ -1,0 +1,32 @@
+GROUP 109 / V02 — FINAL SUBMISSION WORK STILL REQUIRED
+
+External/team evidence:
+1. Confirm uploader, actual project GitHub repository URL and faculty access.
+2. Each student must own working code AND testing, review another member's work,
+   and provide authentic commits/PRs. Fill the contribution matrix accordingly.
+3. Develop/test on BITS Prayogshala, repeat final measurements and add genuine
+   verification screenshots. Local Mac runs are not Prayogshala evidence.
+4. Record the 12–20 minute Microsoft Stream video with equal time for everyone,
+   showing actual commits, design choices, own tests and technical problems.
+   Verify faculty access and supply the link and per-person timestamps.
+5. Clarify the four-ID variant-calculation formula: it is absent in the brief.
+   The supplied table directly allocates group 109 to V02; no formula is invented.
+6. Confirm acceptance/extension: attachment closing date was 28 November 2026.
+
+Engineering/review before final upload:
+7. Review low-accuracy extraction cases, particularly Hinglish paraphrases and
+   multi-ask requests. Existing logs report actual failures, not perfect scores.
+8. Review model and prompt choices, sample sizes, baseline scope and limitations.
+   Current automated reply scores measure narrow template checks, not fluency.
+   Human review and unseen paraphrases would strengthen the evidence.
+9. Review the illustrative cost assumptions and replace them with measured
+   deployment power/prices/workload information where available.
+10. Finalise the draft report with links, contributions and Prayogshala evidence.
+    Keep main report <=10 pages plus appendices; save as reports/report.pdf.
+11. Run README commands from a clean project copy; run validate_submission.py.
+12. Tag the final separate project repository assignment-1; include a copy of
+    that tagged repository and report.pdf in <UPLOADER_BITS_ID>_V02_MP1.zip.
+    Check ZIP integrity, links/access and upload once through LMS.
+
+The working-draft ZIP is for review only. Do not upload it as the final package.
+No existing unrelated repository was changed by this work.
