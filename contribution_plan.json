@@ -1,0 +1,10 @@
+{
+  "status": "proposed roles only; actual contribution matrix remains pending",
+  "shared_starting_point": "AI-assisted working draft; must be disclosed",
+  "members": [
+    {"bits_id": "2025aa05284", "name": "K M HEMALAKSHMI", "area": "understanding and mixed language", "modules": ["sm/contracts.py", "sm/nlu.py", "language.py", "prompts/", "tests/test_understanding.py"], "reviews": "2025aa05937", "video_planned": "01:00-04:30"},
+    {"bits_id": "2025aa05181", "name": "BHASKARA VENKATESH", "area": "agent and transactional tools", "modules": ["sm/agent.py", "sm/storage.py", "sm/cli.py", "servicemate.py", "tests/test_actions.py"], "reviews": "2025ab05083", "video_planned": "04:30-08:00"},
+    {"bits_id": "2025aa05937", "name": "AYAN DEBNATH", "area": "state, memory and privacy", "modules": ["sm/memory.py", "bench_memory.py", "tests/test_memory.py"], "reviews": "2025aa05284", "video_planned": "08:00-11:30"},
+    {"bits_id": "2025ab05083", "name": "SUJOY SAHA", "area": "evaluation, logging, integration and report", "modules": ["sm/audit.py", "tests/test_integration.py", "evaluate.py", "experiments.py", "run_checks.py", "build_report.py", "data/", "evidence/", "reports/"], "reviews": "2025aa05181", "video_planned": "11:30-15:00"}
+  ]
+}
