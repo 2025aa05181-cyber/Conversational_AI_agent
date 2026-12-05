@@ -1,0 +1,18 @@
+{
+  "group": 109,
+  "variant": "V02",
+  "domain": "office",
+  "challenge": 2,
+  "models": [
+    "llama3.2:latest",
+    "qwen2.5:0.5b"
+  ],
+  "ollama_url": "http://127.0.0.1:11434",
+  "context_tokens": 8192,
+  "reply_tokens": 400,
+  "temperature": 0.0,
+  "prompt_version": "compact_v3",
+  "seed": 521,
+  "failure_rate": 0.0,
+  "note": "Allocation from group table. Domain-specific rules/data still need review before final runs."
+}
