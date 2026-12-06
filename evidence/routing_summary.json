@@ -1,0 +1,12 @@
+{
+  "run": "9015ffd20b0741818394df5728b58c02",
+  "model": "llama3.2:latest",
+  "cases": 12,
+  "model_accuracy": 0.8333333333333334,
+  "routed_accuracy": 1.0,
+  "baseline_p50_ms": 162.049,
+  "routed_p50_ms": 0.031065000000000002,
+  "baseline_mean_input_tokens": 73.25,
+  "baseline_mean_output_tokens": 7.416666666666667,
+  "limitations": "Naive model-based confirmation-classifier baseline; no model call is needed for exact approvals. Small synthetic set; ambiguous requests remain unapproved."
+}

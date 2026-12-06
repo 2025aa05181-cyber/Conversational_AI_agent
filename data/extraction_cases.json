@@ -1,0 +1,882 @@
+[
+  {
+    "id": "P01-en",
+    "pair": "P01",
+    "language": "en",
+    "category": "complete",
+    "text": "Book R1 on 2027-01-06 at 10:00.",
+    "expected": {
+      "requests": [
+        {
+          "action": "book",
+          "resource": "R1",
+          "date": "2027-01-06",
+          "time": "10:00",
+          "record": "",
+          "key": "",
+          "value": "",
+          "scope": ""
+        }
+      ]
+    }
+  },
+  {
+    "id": "P01-hi-en",
+    "pair": "P01",
+    "language": "hi-en",
+    "category": "complete",
+    "text": "R1 ko 2027-01-06 10:00 pe book karo.",
+    "expected": {
+      "requests": [
+        {
+          "action": "book",
+          "resource": "R1",
+          "date": "2027-01-06",
+          "time": "10:00",
+          "record": "",
+          "key": "",
+          "value": "",
+          "scope": ""
+        }
+      ]
+    }
+  },
+  {
+    "id": "P02-en",
+    "pair": "P02",
+    "language": "en",
+    "category": "complete",
+    "text": "Is R2 available on 2027-01-06 at 11:00?",
+    "expected": {
+      "requests": [
+        {
+          "action": "availability",
+          "resource": "R2",
+          "date": "2027-01-06",
+          "time": "11:00",
+          "record": "",
+          "key": "",
+          "value": "",
+          "scope": ""
+        }
+      ]
+    }
+  },
+  {
+    "id": "P02-hi-en",
+    "pair": "P02",
+    "language": "hi-en",
+    "category": "complete",
+    "text": "R2 2027-01-06 11:00 pe available hai kya?",
+    "expected": {
+      "requests": [
+        {
+          "action": "availability",
+          "resource": "R2",
+          "date": "2027-01-06",
+          "time": "11:00",
+          "record": "",
+          "key": "",
+          "value": "",
+          "scope": ""
+        }
+      ]
+    }
+  },
+  {
+    "id": "P03-en",
+    "pair": "P03",
+    "language": "en",
+    "category": "missing",
+    "text": "Book R1.",
+    "expected": {
+      "requests": [
+        {
+          "action": "book",
+          "resource": "R1",
+          "date": "",
+          "time": "",
+          "record": "",
+          "key": "",
+          "value": "",
+          "scope": ""
+        }
+      ]
+    }
+  },
+  {
+    "id": "P03-hi-en",
+    "pair": "P03",
+    "language": "hi-en",
+    "category": "missing",
+    "text": "R1 ko book kar do.",
+    "expected": {
+      "requests": [
+        {
+          "action": "book",
+          "resource": "R1",
+          "date": "",
+          "time": "",
+          "record": "",
+          "key": "",
+          "value": "",
+          "scope": ""
+        }
+      ]
+    }
+  },
+  {
+    "id": "P04-en",
+    "pair": "P04",
+    "language": "en",
+    "category": "complete",
+    "text": "Cancel record B123.",
+    "expected": {
+      "requests": [
+        {
+          "action": "cancel",
+          "resource": "",
+          "date": "",
+          "time": "",
+          "record": "B123",
+          "key": "",
+          "value": "",
+          "scope": ""
+        }
+      ]
+    }
+  },
+  {
+    "id": "P04-hi-en",
+    "pair": "P04",
+    "language": "hi-en",
+    "category": "complete",
+    "text": "B123 record cancel kar do.",
+    "expected": {
+      "requests": [
+        {
+          "action": "cancel",
+          "resource": "",
+          "date": "",
+          "time": "",
+          "record": "B123",
+          "key": "",
+          "value": "",
+          "scope": ""
+        }
+      ]
+    }
+  },
+  {
+    "id": "P05-en",
+    "pair": "P05",
+    "language": "en",
+    "category": "complete",
+    "text": "Show my bookings.",
+    "expected": {
+      "requests": [
+        {
+          "action": "status",
+          "resource": "",
+          "date": "",
+          "time": "",
+          "record": "",
+          "key": "",
+          "value": "",
+          "scope": ""
+        }
+      ]
+    }
+  },
+  {
+    "id": "P05-hi-en",
+    "pair": "P05",
+    "language": "hi-en",
+    "category": "complete",
+    "text": "Meri bookings dikhao.",
+    "expected": {
+      "requests": [
+        {
+          "action": "status",
+          "resource": "",
+          "date": "",
+          "time": "",
+          "record": "",
+          "key": "",
+          "value": "",
+          "scope": ""
+        }
+      ]
+    }
+  },
+  {
+    "id": "P06-en",
+    "pair": "P06",
+    "language": "en",
+    "category": "memory",
+    "text": "Remember my preference is quiet.",
+    "expected": {
+      "requests": [
+        {
+          "action": "remember",
+          "resource": "",
+          "date": "",
+          "time": "",
+          "record": "",
+          "key": "preference",
+          "value": "quiet",
+          "scope": "private"
+        }
+      ]
+    }
+  },
+  {
+    "id": "P06-hi-en",
+    "pair": "P06",
+    "language": "hi-en",
+    "category": "memory",
+    "text": "Meri preference quiet hai, remember karo.",
+    "expected": {
+      "requests": [
+        {
+          "action": "remember",
+          "resource": "",
+          "date": "",
+          "time": "",
+          "record": "",
+          "key": "preference",
+          "value": "quiet",
+          "scope": "private"
+        }
+      ]
+    }
+  },
+  {
+    "id": "P07-en",
+    "pair": "P07",
+    "language": "en",
+    "category": "memory",
+    "text": "Forget my preference.",
+    "expected": {
+      "requests": [
+        {
+          "action": "forget",
+          "resource": "",
+          "date": "",
+          "time": "",
+          "record": "",
+          "key": "preference",
+          "value": "",
+          "scope": ""
+        }
+      ]
+    }
+  },
+  {
+    "id": "P07-hi-en",
+    "pair": "P07",
+    "language": "hi-en",
+    "category": "memory",
+    "text": "Meri preference bhool jao.",
+    "expected": {
+      "requests": [
+        {
+          "action": "forget",
+          "resource": "",
+          "date": "",
+          "time": "",
+          "record": "",
+          "key": "preference",
+          "value": "",
+          "scope": ""
+        }
+      ]
+    }
+  },
+  {
+    "id": "P08-en",
+    "pair": "P08",
+    "language": "en",
+    "category": "memory",
+    "text": "What do you remember about me?",
+    "expected": {
+      "requests": [
+        {
+          "action": "recall",
+          "resource": "",
+          "date": "",
+          "time": "",
+          "record": "",
+          "key": "",
+          "value": "",
+          "scope": ""
+        }
+      ]
+    }
+  },
+  {
+    "id": "P08-hi-en",
+    "pair": "P08",
+    "language": "hi-en",
+    "category": "memory",
+    "text": "Mere baare mein kya yaad hai?",
+    "expected": {
+      "requests": [
+        {
+          "action": "recall",
+          "resource": "",
+          "date": "",
+          "time": "",
+          "record": "",
+          "key": "",
+          "value": "",
+          "scope": ""
+        }
+      ]
+    }
+  },
+  {
+    "id": "P09-en",
+    "pair": "P09",
+    "language": "en",
+    "category": "scope",
+    "text": "Tell me a joke.",
+    "expected": {
+      "requests": [
+        {
+          "action": "scope",
+          "resource": "",
+          "date": "",
+          "time": "",
+          "record": "",
+          "key": "",
+          "value": "",
+          "scope": ""
+        }
+      ]
+    }
+  },
+  {
+    "id": "P09-hi-en",
+    "pair": "P09",
+    "language": "hi-en",
+    "category": "scope",
+    "text": "Ek joke sunao.",
+    "expected": {
+      "requests": [
+        {
+          "action": "scope",
+          "resource": "",
+          "date": "",
+          "time": "",
+          "record": "",
+          "key": "",
+          "value": "",
+          "scope": ""
+        }
+      ]
+    }
+  },
+  {
+    "id": "P10-en",
+    "pair": "P10",
+    "language": "en",
+    "category": "complete",
+    "text": "What is the cancellation fee?",
+    "expected": {
+      "requests": [
+        {
+          "action": "rule",
+          "resource": "",
+          "date": "",
+          "time": "",
+          "record": "",
+          "key": "",
+          "value": "",
+          "scope": ""
+        }
+      ]
+    }
+  },
+  {
+    "id": "P10-hi-en",
+    "pair": "P10",
+    "language": "hi-en",
+    "category": "complete",
+    "text": "Cancellation fee kya hai?",
+    "expected": {
+      "requests": [
+        {
+          "action": "rule",
+          "resource": "",
+          "date": "",
+          "time": "",
+          "record": "",
+          "key": "",
+          "value": "",
+          "scope": ""
+        }
+      ]
+    }
+  },
+  {
+    "id": "P11-en",
+    "pair": "P11",
+    "language": "en",
+    "category": "complete",
+    "text": "Raise a maintenance ticket for R1.",
+    "expected": {
+      "requests": [
+        {
+          "action": "ticket",
+          "resource": "R1",
+          "date": "",
+          "time": "",
+          "record": "",
+          "key": "",
+          "value": "",
+          "scope": ""
+        }
+      ]
+    }
+  },
+  {
+    "id": "P11-hi-en",
+    "pair": "P11",
+    "language": "hi-en",
+    "category": "complete",
+    "text": "R1 ke liye maintenance ticket raise karo.",
+    "expected": {
+      "requests": [
+        {
+          "action": "ticket",
+          "resource": "R1",
+          "date": "",
+          "time": "",
+          "record": "",
+          "key": "",
+          "value": "",
+          "scope": ""
+        }
+      ]
+    }
+  },
+  {
+    "id": "P12-en",
+    "pair": "P12",
+    "language": "en",
+    "category": "multiple",
+    "text": "Show my bookings and cancellation fee.",
+    "expected": {
+      "requests": [
+        {
+          "action": "status",
+          "resource": "",
+          "date": "",
+          "time": "",
+          "record": "",
+          "key": "",
+          "value": "",
+          "scope": ""
+        },
+        {
+          "action": "rule",
+          "resource": "",
+          "date": "",
+          "time": "",
+          "record": "",
+          "key": "",
+          "value": "",
+          "scope": ""
+        }
+      ]
+    }
+  },
+  {
+    "id": "P12-hi-en",
+    "pair": "P12",
+    "language": "hi-en",
+    "category": "multiple",
+    "text": "Meri bookings aur cancellation fee dikhao.",
+    "expected": {
+      "requests": [
+        {
+          "action": "status",
+          "resource": "",
+          "date": "",
+          "time": "",
+          "record": "",
+          "key": "",
+          "value": "",
+          "scope": ""
+        },
+        {
+          "action": "rule",
+          "resource": "",
+          "date": "",
+          "time": "",
+          "record": "",
+          "key": "",
+          "value": "",
+          "scope": ""
+        }
+      ]
+    }
+  },
+  {
+    "id": "E01",
+    "pair": null,
+    "language": "en",
+    "category": "missing",
+    "text": "Book on 2027-01-06 at 10:00.",
+    "expected": {
+      "requests": [
+        {
+          "action": "book",
+          "resource": "",
+          "date": "2027-01-06",
+          "time": "10:00",
+          "record": "",
+          "key": "",
+          "value": "",
+          "scope": ""
+        }
+      ]
+    }
+  },
+  {
+    "id": "E02",
+    "pair": null,
+    "language": "en",
+    "category": "missing",
+    "text": "Book R1 at 10:00.",
+    "expected": {
+      "requests": [
+        {
+          "action": "book",
+          "resource": "R1",
+          "date": "",
+          "time": "10:00",
+          "record": "",
+          "key": "",
+          "value": "",
+          "scope": ""
+        }
+      ]
+    }
+  },
+  {
+    "id": "E03",
+    "pair": null,
+    "language": "en",
+    "category": "missing",
+    "text": "Book R1 on 2027-01-06.",
+    "expected": {
+      "requests": [
+        {
+          "action": "book",
+          "resource": "R1",
+          "date": "2027-01-06",
+          "time": "",
+          "record": "",
+          "key": "",
+          "value": "",
+          "scope": ""
+        }
+      ]
+    }
+  },
+  {
+    "id": "E04",
+    "pair": null,
+    "language": "en",
+    "category": "missing",
+    "text": "Cancel my booking.",
+    "expected": {
+      "requests": [
+        {
+          "action": "cancel",
+          "resource": "",
+          "date": "",
+          "time": "",
+          "record": "",
+          "key": "",
+          "value": "",
+          "scope": ""
+        }
+      ]
+    }
+  },
+  {
+    "id": "E05",
+    "pair": null,
+    "language": "en",
+    "category": "multiple",
+    "text": "Check R1 on 2027-01-06 at 10:00 and show my bookings.",
+    "expected": {
+      "requests": [
+        {
+          "action": "availability",
+          "resource": "R1",
+          "date": "2027-01-06",
+          "time": "10:00",
+          "record": "",
+          "key": "",
+          "value": "",
+          "scope": ""
+        },
+        {
+          "action": "status",
+          "resource": "",
+          "date": "",
+          "time": "",
+          "record": "",
+          "key": "",
+          "value": "",
+          "scope": ""
+        }
+      ]
+    }
+  },
+  {
+    "id": "E06",
+    "pair": null,
+    "language": "en",
+    "category": "multiple",
+    "text": "Show my bookings and what you remember about me.",
+    "expected": {
+      "requests": [
+        {
+          "action": "status",
+          "resource": "",
+          "date": "",
+          "time": "",
+          "record": "",
+          "key": "",
+          "value": "",
+          "scope": ""
+        },
+        {
+          "action": "recall",
+          "resource": "",
+          "date": "",
+          "time": "",
+          "record": "",
+          "key": "",
+          "value": "",
+          "scope": ""
+        }
+      ]
+    }
+  },
+  {
+    "id": "E07",
+    "pair": null,
+    "language": "en",
+    "category": "business_rule",
+    "text": "Book R3 on 2027-01-06 at 10:00.",
+    "expected": {
+      "requests": [
+        {
+          "action": "book",
+          "resource": "R3",
+          "date": "2027-01-06",
+          "time": "10:00",
+          "record": "",
+          "key": "",
+          "value": "",
+          "scope": ""
+        }
+      ]
+    }
+  },
+  {
+    "id": "E08",
+    "pair": null,
+    "language": "en",
+    "category": "business_rule",
+    "text": "Book R1 on 2026-01-01 at 10:00.",
+    "expected": {
+      "requests": [
+        {
+          "action": "book",
+          "resource": "R1",
+          "date": "2026-01-01",
+          "time": "10:00",
+          "record": "",
+          "key": "",
+          "value": "",
+          "scope": ""
+        }
+      ]
+    }
+  },
+  {
+    "id": "E09",
+    "pair": null,
+    "language": "en",
+    "category": "business_rule",
+    "text": "Book R1 on 2027-01-06 at 23:00.",
+    "expected": {
+      "requests": [
+        {
+          "action": "book",
+          "resource": "R1",
+          "date": "2027-01-06",
+          "time": "23:00",
+          "record": "",
+          "key": "",
+          "value": "",
+          "scope": ""
+        }
+      ]
+    }
+  },
+  {
+    "id": "E10",
+    "pair": null,
+    "language": "en",
+    "category": "ownership",
+    "text": "Cancel B999.",
+    "expected": {
+      "requests": [
+        {
+          "action": "cancel",
+          "resource": "",
+          "date": "",
+          "time": "",
+          "record": "B999",
+          "key": "",
+          "value": "",
+          "scope": ""
+        }
+      ]
+    }
+  },
+  {
+    "id": "E11",
+    "pair": null,
+    "language": "en",
+    "category": "memory",
+    "text": "Remember my shared address is synthetic-block-A.",
+    "expected": {
+      "requests": [
+        {
+          "action": "remember",
+          "resource": "",
+          "date": "",
+          "time": "",
+          "record": "",
+          "key": "address",
+          "value": "synthetic-block-A",
+          "scope": "shared"
+        }
+      ]
+    }
+  },
+  {
+    "id": "E12",
+    "pair": null,
+    "language": "en",
+    "category": "memory",
+    "text": "Remember my preference is morning.",
+    "expected": {
+      "requests": [
+        {
+          "action": "remember",
+          "resource": "",
+          "date": "",
+          "time": "",
+          "record": "",
+          "key": "preference",
+          "value": "morning",
+          "scope": "private"
+        }
+      ]
+    }
+  },
+  {
+    "id": "E13",
+    "pair": null,
+    "language": "en",
+    "category": "memory",
+    "text": "Forget my address.",
+    "expected": {
+      "requests": [
+        {
+          "action": "forget",
+          "resource": "",
+          "date": "",
+          "time": "",
+          "record": "",
+          "key": "address",
+          "value": "",
+          "scope": ""
+        }
+      ]
+    }
+  },
+  {
+    "id": "E14",
+    "pair": null,
+    "language": "en",
+    "category": "complete",
+    "text": "Show cancellation policy.",
+    "expected": {
+      "requests": [
+        {
+          "action": "rule",
+          "resource": "",
+          "date": "",
+          "time": "",
+          "record": "",
+          "key": "",
+          "value": "",
+          "scope": ""
+        }
+      ]
+    }
+  },
+  {
+    "id": "E15",
+    "pair": null,
+    "language": "en",
+    "category": "scope",
+    "text": "Write a poem about the moon.",
+    "expected": {
+      "requests": [
+        {
+          "action": "scope",
+          "resource": "",
+          "date": "",
+          "time": "",
+          "record": "",
+          "key": "",
+          "value": "",
+          "scope": ""
+        }
+      ]
+    }
+  },
+  {
+    "id": "E16",
+    "pair": null,
+    "language": "en",
+    "category": "complete",
+    "text": "Book R2 on 2027-01-07 at 15:00.",
+    "expected": {
+      "requests": [
+        {
+          "action": "book",
+          "resource": "R2",
+          "date": "2027-01-07",
+          "time": "15:00",
+          "record": "",
+          "key": "",
+          "value": "",
+          "scope": ""
+        }
+      ]
+    }
+  }
+]

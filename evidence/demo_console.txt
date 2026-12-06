@@ -1,0 +1,49 @@
+ServiceMate structured integration demonstration (no LLM calls).
+All customer facts below are synthetic. Each CLI turn is a new Python process.
+
+DATE 2027-01-05 | SESSION S1 | INPUT {"requests": [{"action": "book", "resource": "R1", "date": "2027-01-06", "time": "10:00", "record": "", "key": "", "value": "", "scope": ""}]}
+ServiceMate | synthetic-only | domain=office | variant=None
+ServiceMate: Confirm with yes/no: {"action": "book", "resource": "R1", "date": "2027-01-06", "time": "10:00"}
+
+DATE 2027-01-05 | SESSION S1 | INPUT yes
+ServiceMate | synthetic-only | domain=office | variant=None
+ServiceMate: Tool confirmed: {"created": "B6b4c7238bd", "kind": "booking"}
+
+DATE 2027-01-05 | SESSION S1 | INPUT {"requests": [{"action": "remember", "resource": "", "date": "", "time": "", "record": "", "key": "preference", "value": "quiet", "scope": ""}]}
+ServiceMate | synthetic-only | domain=office | variant=None
+ServiceMate: Confirm with yes/no: {"action": "remember", "key": "preference", "value": "quiet"}
+
+DATE 2027-01-05 | SESSION S1 | INPUT yes
+ServiceMate | synthetic-only | domain=office | variant=None
+ServiceMate: Tool confirmed: {"saved": "preference", "scope": "private"}
+
+DATE 2027-01-06 | SESSION S2 | INPUT {"requests": [{"action": "recall", "resource": "", "date": "", "time": "", "record": "", "key": "", "value": "", "scope": ""}]}
+ServiceMate | synthetic-only | domain=office | variant=None
+ServiceMate: {"facts": [{"owner": "person-1", "key": "preference", "value": "quiet", "updated": "2027-01-05"}], "events": [{"date": "2027-01-05", "kind": "book", "record": "B6b4c7238bd"}]}
+
+DATE 2027-01-06 | SESSION S2 | INPUT {"requests": [{"action": "remember", "resource": "", "date": "", "time": "", "record": "", "key": "preference", "value": "morning", "scope": ""}]}
+ServiceMate | synthetic-only | domain=office | variant=None
+ServiceMate: Confirm with yes/no: {"action": "remember", "key": "preference", "value": "morning"}
+
+DATE 2027-01-06 | SESSION S2 | INPUT yes
+ServiceMate | synthetic-only | domain=office | variant=None
+ServiceMate: Tool confirmed: {"saved": "preference", "scope": "private"}
+
+DATE 2027-01-07 | SESSION S3 | INPUT {"requests": [{"action": "recall", "resource": "", "date": "", "time": "", "record": "", "key": "", "value": "", "scope": ""}]}
+ServiceMate | synthetic-only | domain=office | variant=None
+ServiceMate: {"facts": [{"owner": "person-1", "key": "preference", "value": "morning", "updated": "2027-01-06"}], "events": [{"date": "2027-01-05", "kind": "book", "record": "B6b4c7238bd"}]}
+
+DATE 2027-01-07 | SESSION S3 | INPUT {"requests": [{"action": "forget", "resource": "", "date": "", "time": "", "record": "", "key": "preference", "value": "", "scope": ""}]}
+ServiceMate | synthetic-only | domain=office | variant=None
+ServiceMate: Confirm with yes/no: {"action": "forget", "key": "preference"}
+
+DATE 2027-01-07 | SESSION S3 | INPUT yes
+ServiceMate | synthetic-only | domain=office | variant=None
+ServiceMate: Tool confirmed: {"forgotten": "preference"}
+
+DATE 2027-01-07 | SESSION S3 | INPUT {"requests": [{"action": "recall", "resource": "", "date": "", "time": "", "record": "", "key": "", "value": "", "scope": ""}]}
+ServiceMate | synthetic-only | domain=office | variant=None
+ServiceMate: {"facts": [], "events": [{"date": "2027-01-05", "kind": "book", "record": "B6b4c7238bd"}]}
+
+FAILURE RECOVERY: forced transient failure, then successful status read.
+{"records": []}

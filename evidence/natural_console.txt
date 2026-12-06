@@ -1,0 +1,46 @@
+Genuine natural-language demo; local Ollama; all customer facts synthetic.
+Every CLI command starts a fresh Python process. Replies recorded unchanged.
+
+DATE 2027-01-05 | S1 | INPUT Book R1 on 2027-01-06 at 10:00.
+ServiceMate | synthetic-only | domain=office | variant=V02
+ServiceMate: Confirm with yes/no: {"action": "book", "resource": "R1", "date": "2027-01-06", "time": "10:00"}
+
+DATE 2027-01-05 | S1 | INPUT haan confirm karo
+ServiceMate | synthetic-only | domain=office | variant=V02
+ServiceMate: Tool confirmed: {"created": "B98bf64f1d6", "kind": "booking"}
+
+DATE 2027-01-05 | S1 | INPUT Remember my preference is quiet.
+ServiceMate | synthetic-only | domain=office | variant=V02
+ServiceMate: Confirm with yes/no: {"action": "remember", "key": "preference", "value": "quiet", "scope": "private"}
+
+DATE 2027-01-05 | S1 | INPUT yes
+ServiceMate | synthetic-only | domain=office | variant=V02
+ServiceMate: Tool confirmed: {"saved": "preference", "scope": "private"}
+
+DATE 2027-01-06 | S2 | INPUT What do you remember about me?
+ServiceMate | synthetic-only | domain=office | variant=V02
+ServiceMate: {"facts": [{"owner": "person-1", "key": "preference", "value": "quiet", "updated": "2027-01-05"}], "events": [{"date": "2027-01-05", "kind": "book", "record": "B98bf64f1d6"}]}
+
+DATE 2027-01-06 | S2 | INPUT Remember my preference is morning.
+ServiceMate | synthetic-only | domain=office | variant=V02
+ServiceMate: Confirm with yes/no: {"action": "remember", "key": "preference", "value": "morning", "scope": "private"}
+
+DATE 2027-01-06 | S2 | INPUT yes
+ServiceMate | synthetic-only | domain=office | variant=V02
+ServiceMate: Tool confirmed: {"saved": "preference", "scope": "private"}
+
+DATE 2027-01-07 | S3 | INPUT Mere baare mein kya yaad hai?
+ServiceMate | synthetic-only | domain=office | variant=V02
+ServiceMate: {"facts": [{"owner": "person-1", "key": "preference", "value": "morning", "updated": "2027-01-06"}], "events": [{"date": "2027-01-05", "kind": "book", "record": "B98bf64f1d6"}]}
+
+DATE 2027-01-07 | S3 | INPUT Forget my preference.
+ServiceMate | synthetic-only | domain=office | variant=V02
+ServiceMate: Confirm with yes/no: {"action": "forget", "key": "preference", "scope": "private"}
+
+DATE 2027-01-07 | S3 | INPUT yes
+ServiceMate | synthetic-only | domain=office | variant=V02
+ServiceMate: Tool confirmed: {"forgotten": "preference"}
+
+DATE 2027-01-07 | S3 | INPUT What do you remember about me?
+ServiceMate | synthetic-only | domain=office | variant=V02
+ServiceMate: {"facts": [], "events": [{"date": "2027-01-05", "kind": "book", "record": "B98bf64f1d6"}]}

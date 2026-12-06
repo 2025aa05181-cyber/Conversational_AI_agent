@@ -1,0 +1,157 @@
+{
+  "run": "3ee9bdc80dc142b29bd366022352628a",
+  "kind": "controller and deterministic context experiments; no LLM calls",
+  "baseline_rows": [
+    {
+      "pattern": "react",
+      "busy": false,
+      "repeat": 0,
+      "state_correct": true,
+      "alternative_offered": false,
+      "booking_count": 1,
+      "latency_ms": 5.252
+    },
+    {
+      "pattern": "react",
+      "busy": false,
+      "repeat": 1,
+      "state_correct": true,
+      "alternative_offered": false,
+      "booking_count": 1,
+      "latency_ms": 3.553
+    },
+    {
+      "pattern": "react",
+      "busy": false,
+      "repeat": 2,
+      "state_correct": true,
+      "alternative_offered": false,
+      "booking_count": 1,
+      "latency_ms": 3.757
+    },
+    {
+      "pattern": "react",
+      "busy": true,
+      "repeat": 0,
+      "state_correct": true,
+      "alternative_offered": true,
+      "booking_count": 0,
+      "latency_ms": 1.961
+    },
+    {
+      "pattern": "react",
+      "busy": true,
+      "repeat": 1,
+      "state_correct": true,
+      "alternative_offered": true,
+      "booking_count": 0,
+      "latency_ms": 1.442
+    },
+    {
+      "pattern": "react",
+      "busy": true,
+      "repeat": 2,
+      "state_correct": true,
+      "alternative_offered": true,
+      "booking_count": 0,
+      "latency_ms": 1.637
+    },
+    {
+      "pattern": "single_step",
+      "busy": false,
+      "repeat": 0,
+      "state_correct": true,
+      "alternative_offered": false,
+      "booking_count": 1,
+      "latency_ms": 3.365
+    },
+    {
+      "pattern": "single_step",
+      "busy": false,
+      "repeat": 1,
+      "state_correct": true,
+      "alternative_offered": false,
+      "booking_count": 1,
+      "latency_ms": 3.555
+    },
+    {
+      "pattern": "single_step",
+      "busy": false,
+      "repeat": 2,
+      "state_correct": true,
+      "alternative_offered": false,
+      "booking_count": 1,
+      "latency_ms": 3.44
+    },
+    {
+      "pattern": "single_step",
+      "busy": true,
+      "repeat": 0,
+      "state_correct": true,
+      "alternative_offered": false,
+      "booking_count": 0,
+      "latency_ms": 1.222
+    },
+    {
+      "pattern": "single_step",
+      "busy": true,
+      "repeat": 1,
+      "state_correct": true,
+      "alternative_offered": false,
+      "booking_count": 0,
+      "latency_ms": 1.536
+    },
+    {
+      "pattern": "single_step",
+      "busy": true,
+      "repeat": 2,
+      "state_correct": true,
+      "alternative_offered": false,
+      "booking_count": 0,
+      "latency_ms": 1.46
+    }
+  ],
+  "memory_rows": [
+    {
+      "strategy": "ranked",
+      "utf8_byte_bound": 1709,
+      "system_bytes": 1111,
+      "current_bytes": 33,
+      "kept": [
+        "fact",
+        "history",
+        "history",
+        "history",
+        "history",
+        "history",
+        "history",
+        "history",
+        "history"
+      ],
+      "cut": [],
+      "reply_reserve": 400,
+      "framing_reserve": 256,
+      "budget": 8192,
+      "retained_consent_fact": true,
+      "interpretation": "UTF-8 byte bound and fact inclusion only; not LLM token or recall accuracy"
+    },
+    {
+      "strategy": "window",
+      "utf8_byte_bound": 1394,
+      "system_bytes": 1111,
+      "current_bytes": 33,
+      "kept": [
+        "history",
+        "history",
+        "history",
+        "history"
+      ],
+      "cut": [],
+      "reply_reserve": 400,
+      "framing_reserve": 256,
+      "budget": 8192,
+      "retained_consent_fact": false,
+      "interpretation": "UTF-8 byte bound and fact inclusion only; not LLM token or recall accuracy"
+    }
+  ]
+}

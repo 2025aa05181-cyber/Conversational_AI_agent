@@ -1,0 +1,40 @@
+{
+  "run": "719613f6ce7e48459f6666bab64dd777",
+  "dataset_sha256": "9fbba807e28acd0f37093a966e8dc25837be85297acda301ecd5f535cd8cfbc3",
+  "smoke_only": true,
+  "cases_completed": 4,
+  "models_completed": [
+    "llama3.2:latest"
+  ],
+  "two_model_requirement_met": false,
+  "metrics": {
+    "llama3.2:latest|zero_shot|0.0|complete|en": {
+      "n": 1,
+      "exact_accuracy": 0.0,
+      "action_accuracy": 1.0,
+      "slot_accuracy": 0.875,
+      "p50_latency_ms": 5076.226
+    },
+    "llama3.2:latest|zero_shot|0.0|complete|hi-en": {
+      "n": 1,
+      "exact_accuracy": 0.0,
+      "action_accuracy": 0.0,
+      "slot_accuracy": 0.0,
+      "p50_latency_ms": 2998.027
+    },
+    "llama3.2:latest|few_shot|0.0|complete|en": {
+      "n": 1,
+      "exact_accuracy": 0.0,
+      "action_accuracy": 1.0,
+      "slot_accuracy": 0.875,
+      "p50_latency_ms": 1979.769
+    },
+    "llama3.2:latest|few_shot|0.0|complete|hi-en": {
+      "n": 1,
+      "exact_accuracy": 0.0,
+      "action_accuracy": 1.0,
+      "slot_accuracy": 0.875,
+      "p50_latency_ms": 1316.722
+    }
+  }
+}

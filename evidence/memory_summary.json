@@ -1,0 +1,53 @@
+{
+  "run": "f98a58638a024c42b8c406e08e9419d1",
+  "rows": [
+    {
+      "strategy": "window",
+      "case": 1,
+      "intent_correct": true,
+      "input_tokens": 852,
+      "output_tokens": 9,
+      "first_session_context": true,
+      "stored_history_turns": 6,
+      "history_turns_offered": 4,
+      "consented_fact_offered": false,
+      "limitation": "Measures extraction intent and provider tokens, not memory-grounded natural-language generation."
+    },
+    {
+      "strategy": "window",
+      "case": 2,
+      "intent_correct": true,
+      "input_tokens": 855,
+      "output_tokens": 9,
+      "first_session_context": true,
+      "stored_history_turns": 6,
+      "history_turns_offered": 4,
+      "consented_fact_offered": false,
+      "limitation": "Measures extraction intent and provider tokens, not memory-grounded natural-language generation."
+    },
+    {
+      "strategy": "ranked",
+      "case": 1,
+      "intent_correct": true,
+      "input_tokens": 908,
+      "output_tokens": 21,
+      "first_session_context": true,
+      "stored_history_turns": 6,
+      "history_turns_offered": 6,
+      "consented_fact_offered": true,
+      "limitation": "Measures extraction intent and provider tokens, not memory-grounded natural-language generation."
+    },
+    {
+      "strategy": "ranked",
+      "case": 2,
+      "intent_correct": true,
+      "input_tokens": 911,
+      "output_tokens": 9,
+      "first_session_context": true,
+      "stored_history_turns": 6,
+      "history_turns_offered": 6,
+      "consented_fact_offered": true,
+      "limitation": "Measures extraction intent and provider tokens, not memory-grounded natural-language generation."
+    }
+  ]
+}

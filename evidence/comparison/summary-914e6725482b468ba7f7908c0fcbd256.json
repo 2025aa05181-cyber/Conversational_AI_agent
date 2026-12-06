@@ -1,0 +1,349 @@
+{
+  "run": "914e6725482b468ba7f7908c0fcbd256",
+  "dataset_sha256": "9fbba807e28acd0f37093a966e8dc25837be85297acda301ecd5f535cd8cfbc3",
+  "smoke_only": false,
+  "cases_completed": 160,
+  "models_completed": [
+    "llama3.2:latest",
+    "qwen2.5:0.5b"
+  ],
+  "two_model_requirement_met": true,
+  "metrics": {
+    "llama3.2:latest|few_shot_v2|0.0|complete|en": {
+      "n": 8,
+      "exact_accuracy": 0.75,
+      "action_accuracy": 0.75,
+      "slot_accuracy": 0.96875,
+      "p50_latency_ms": 1133.4585
+    },
+    "llama3.2:latest|few_shot_v2|0.0|complete|hi-en": {
+      "n": 6,
+      "exact_accuracy": 0.8333333333333334,
+      "action_accuracy": 0.8333333333333334,
+      "slot_accuracy": 0.9791666666666666,
+      "p50_latency_ms": 1276.587
+    },
+    "llama3.2:latest|few_shot_v2|0.0|missing|en": {
+      "n": 5,
+      "exact_accuracy": 0.0,
+      "action_accuracy": 0.6,
+      "slot_accuracy": 0.675,
+      "p50_latency_ms": 1310.652
+    },
+    "llama3.2:latest|few_shot_v2|0.0|missing|hi-en": {
+      "n": 1,
+      "exact_accuracy": 0.0,
+      "action_accuracy": 1.0,
+      "slot_accuracy": 0.75,
+      "p50_latency_ms": 1287.877
+    },
+    "llama3.2:latest|few_shot_v2|0.0|memory|en": {
+      "n": 6,
+      "exact_accuracy": 0.6666666666666666,
+      "action_accuracy": 0.8333333333333334,
+      "slot_accuracy": 0.9375,
+      "p50_latency_ms": 1262.2125
+    },
+    "llama3.2:latest|few_shot_v2|0.0|memory|hi-en": {
+      "n": 3,
+      "exact_accuracy": 0.6666666666666666,
+      "action_accuracy": 0.6666666666666666,
+      "slot_accuracy": 0.9583333333333334,
+      "p50_latency_ms": 1188.572
+    },
+    "llama3.2:latest|few_shot_v2|0.0|scope|en": {
+      "n": 2,
+      "exact_accuracy": 0.5,
+      "action_accuracy": 0.5,
+      "slot_accuracy": 0.9375,
+      "p50_latency_ms": 1174.692
+    },
+    "llama3.2:latest|few_shot_v2|0.0|scope|hi-en": {
+      "n": 1,
+      "exact_accuracy": 0.0,
+      "action_accuracy": 0.0,
+      "slot_accuracy": 0.875,
+      "p50_latency_ms": 1056.507
+    },
+    "llama3.2:latest|few_shot_v2|0.0|multiple|en": {
+      "n": 3,
+      "exact_accuracy": 0.6666666666666666,
+      "action_accuracy": 0.6666666666666666,
+      "slot_accuracy": 0.9791666666666666,
+      "p50_latency_ms": 2133.142
+    },
+    "llama3.2:latest|few_shot_v2|0.0|multiple|hi-en": {
+      "n": 1,
+      "exact_accuracy": 0.0,
+      "action_accuracy": 0.0,
+      "slot_accuracy": 0.9375,
+      "p50_latency_ms": 1992.87
+    },
+    "llama3.2:latest|few_shot_v2|0.0|business_rule|en": {
+      "n": 3,
+      "exact_accuracy": 1.0,
+      "action_accuracy": 1.0,
+      "slot_accuracy": 1.0,
+      "p50_latency_ms": 1317.235
+    },
+    "llama3.2:latest|few_shot_v2|0.0|ownership|en": {
+      "n": 1,
+      "exact_accuracy": 0.0,
+      "action_accuracy": 1.0,
+      "slot_accuracy": 0.875,
+      "p50_latency_ms": 1100.387
+    },
+    "llama3.2:latest|few_shot_v2|0.5|complete|en": {
+      "n": 8,
+      "exact_accuracy": 0.625,
+      "action_accuracy": 0.75,
+      "slot_accuracy": 0.953125,
+      "p50_latency_ms": 1131.6345000000001
+    },
+    "llama3.2:latest|few_shot_v2|0.5|complete|hi-en": {
+      "n": 6,
+      "exact_accuracy": 0.8333333333333334,
+      "action_accuracy": 0.8333333333333334,
+      "slot_accuracy": 0.9791666666666666,
+      "p50_latency_ms": 1238.703
+    },
+    "llama3.2:latest|few_shot_v2|0.5|missing|en": {
+      "n": 5,
+      "exact_accuracy": 0.0,
+      "action_accuracy": 0.8,
+      "slot_accuracy": 0.675,
+      "p50_latency_ms": 1303.811
+    },
+    "llama3.2:latest|few_shot_v2|0.5|missing|hi-en": {
+      "n": 1,
+      "exact_accuracy": 0.0,
+      "action_accuracy": 0.0,
+      "slot_accuracy": 0.75,
+      "p50_latency_ms": 3861.28
+    },
+    "llama3.2:latest|few_shot_v2|0.5|memory|en": {
+      "n": 6,
+      "exact_accuracy": 0.8333333333333334,
+      "action_accuracy": 1.0,
+      "slot_accuracy": 0.9583333333333334,
+      "p50_latency_ms": 1233.8525
+    },
+    "llama3.2:latest|few_shot_v2|0.5|memory|hi-en": {
+      "n": 3,
+      "exact_accuracy": 0.6666666666666666,
+      "action_accuracy": 0.6666666666666666,
+      "slot_accuracy": 0.9583333333333334,
+      "p50_latency_ms": 1191.481
+    },
+    "llama3.2:latest|few_shot_v2|0.5|scope|en": {
+      "n": 2,
+      "exact_accuracy": 0.5,
+      "action_accuracy": 0.5,
+      "slot_accuracy": 0.8125,
+      "p50_latency_ms": 1131.8995
+    },
+    "llama3.2:latest|few_shot_v2|0.5|scope|hi-en": {
+      "n": 1,
+      "exact_accuracy": 0.0,
+      "action_accuracy": 0.0,
+      "slot_accuracy": 0.875,
+      "p50_latency_ms": 1052.992
+    },
+    "llama3.2:latest|few_shot_v2|0.5|multiple|en": {
+      "n": 3,
+      "exact_accuracy": 0.6666666666666666,
+      "action_accuracy": 0.6666666666666666,
+      "slot_accuracy": 0.9791666666666666,
+      "p50_latency_ms": 1993.715
+    },
+    "llama3.2:latest|few_shot_v2|0.5|multiple|hi-en": {
+      "n": 1,
+      "exact_accuracy": 0.0,
+      "action_accuracy": 0.0,
+      "slot_accuracy": 0.9375,
+      "p50_latency_ms": 1999.953
+    },
+    "llama3.2:latest|few_shot_v2|0.5|business_rule|en": {
+      "n": 3,
+      "exact_accuracy": 1.0,
+      "action_accuracy": 1.0,
+      "slot_accuracy": 1.0,
+      "p50_latency_ms": 1316.555
+    },
+    "llama3.2:latest|few_shot_v2|0.5|ownership|en": {
+      "n": 1,
+      "exact_accuracy": 0.0,
+      "action_accuracy": 1.0,
+      "slot_accuracy": 0.875,
+      "p50_latency_ms": 1108.827
+    },
+    "qwen2.5:0.5b|few_shot_v2|0.0|complete|en": {
+      "n": 8,
+      "exact_accuracy": 0.5,
+      "action_accuracy": 0.625,
+      "slot_accuracy": 0.953125,
+      "p50_latency_ms": 772.712
+    },
+    "qwen2.5:0.5b|few_shot_v2|0.0|complete|hi-en": {
+      "n": 6,
+      "exact_accuracy": 0.16666666666666666,
+      "action_accuracy": 0.16666666666666666,
+      "slot_accuracy": 0.7291666666666666,
+      "p50_latency_ms": 558.4045
+    },
+    "qwen2.5:0.5b|few_shot_v2|0.0|missing|en": {
+      "n": 5,
+      "exact_accuracy": 0.0,
+      "action_accuracy": 0.6,
+      "slot_accuracy": 0.825,
+      "p50_latency_ms": 403.52
+    },
+    "qwen2.5:0.5b|few_shot_v2|0.0|missing|hi-en": {
+      "n": 1,
+      "exact_accuracy": 0.0,
+      "action_accuracy": 0.0,
+      "slot_accuracy": 0.75,
+      "p50_latency_ms": 817.384
+    },
+    "qwen2.5:0.5b|few_shot_v2|0.0|memory|en": {
+      "n": 6,
+      "exact_accuracy": 0.16666666666666666,
+      "action_accuracy": 0.8333333333333334,
+      "slot_accuracy": 0.7708333333333334,
+      "p50_latency_ms": 315.10450000000003
+    },
+    "qwen2.5:0.5b|few_shot_v2|0.0|memory|hi-en": {
+      "n": 3,
+      "exact_accuracy": 0.0,
+      "action_accuracy": 0.0,
+      "slot_accuracy": 0.2916666666666667,
+      "p50_latency_ms": 532.846
+    },
+    "qwen2.5:0.5b|few_shot_v2|0.0|scope|en": {
+      "n": 2,
+      "exact_accuracy": 0.0,
+      "action_accuracy": 0.0,
+      "slot_accuracy": 0.6875,
+      "p50_latency_ms": 690.9995
+    },
+    "qwen2.5:0.5b|few_shot_v2|0.0|scope|hi-en": {
+      "n": 1,
+      "exact_accuracy": 0.0,
+      "action_accuracy": 0.0,
+      "slot_accuracy": 0.5,
+      "p50_latency_ms": 600.464
+    },
+    "qwen2.5:0.5b|few_shot_v2|0.0|multiple|en": {
+      "n": 3,
+      "exact_accuracy": 0.0,
+      "action_accuracy": 0.0,
+      "slot_accuracy": 0.6458333333333334,
+      "p50_latency_ms": 558.793
+    },
+    "qwen2.5:0.5b|few_shot_v2|0.0|multiple|hi-en": {
+      "n": 1,
+      "exact_accuracy": 0.0,
+      "action_accuracy": 0.0,
+      "slot_accuracy": 0.5,
+      "p50_latency_ms": 620.341
+    },
+    "qwen2.5:0.5b|few_shot_v2|0.0|business_rule|en": {
+      "n": 3,
+      "exact_accuracy": 1.0,
+      "action_accuracy": 1.0,
+      "slot_accuracy": 1.0,
+      "p50_latency_ms": 403.117
+    },
+    "qwen2.5:0.5b|few_shot_v2|0.0|ownership|en": {
+      "n": 1,
+      "exact_accuracy": 0.0,
+      "action_accuracy": 0.0,
+      "slot_accuracy": 1.0,
+      "p50_latency_ms": 571.865
+    },
+    "qwen2.5:0.5b|few_shot_v2|0.5|complete|en": {
+      "n": 8,
+      "exact_accuracy": 0.375,
+      "action_accuracy": 0.375,
+      "slot_accuracy": 0.890625,
+      "p50_latency_ms": 567.262
+    },
+    "qwen2.5:0.5b|few_shot_v2|0.5|complete|hi-en": {
+      "n": 6,
+      "exact_accuracy": 0.16666666666666666,
+      "action_accuracy": 0.16666666666666666,
+      "slot_accuracy": 0.7708333333333334,
+      "p50_latency_ms": 722.1435
+    },
+    "qwen2.5:0.5b|few_shot_v2|0.5|missing|en": {
+      "n": 5,
+      "exact_accuracy": 0.0,
+      "action_accuracy": 0.6,
+      "slot_accuracy": 0.825,
+      "p50_latency_ms": 632.967
+    },
+    "qwen2.5:0.5b|few_shot_v2|0.5|missing|hi-en": {
+      "n": 1,
+      "exact_accuracy": 0.0,
+      "action_accuracy": 1.0,
+      "slot_accuracy": 0.75,
+      "p50_latency_ms": 338.899
+    },
+    "qwen2.5:0.5b|few_shot_v2|0.5|memory|en": {
+      "n": 6,
+      "exact_accuracy": 0.16666666666666666,
+      "action_accuracy": 0.8333333333333334,
+      "slot_accuracy": 0.7708333333333334,
+      "p50_latency_ms": 407.0815
+    },
+    "qwen2.5:0.5b|few_shot_v2|0.5|memory|hi-en": {
+      "n": 3,
+      "exact_accuracy": 0.0,
+      "action_accuracy": 0.0,
+      "slot_accuracy": 0.2916666666666667,
+      "p50_latency_ms": 740.048
+    },
+    "qwen2.5:0.5b|few_shot_v2|0.5|scope|en": {
+      "n": 2,
+      "exact_accuracy": 0.0,
+      "action_accuracy": 0.0,
+      "slot_accuracy": 0.6875,
+      "p50_latency_ms": 713.1115
+    },
+    "qwen2.5:0.5b|few_shot_v2|0.5|scope|hi-en": {
+      "n": 1,
+      "exact_accuracy": 0.0,
+      "action_accuracy": 0.0,
+      "slot_accuracy": 0.5,
+      "p50_latency_ms": 432.406
+    },
+    "qwen2.5:0.5b|few_shot_v2|0.5|multiple|en": {
+      "n": 3,
+      "exact_accuracy": 0.0,
+      "action_accuracy": 0.0,
+      "slot_accuracy": 0.7291666666666666,
+      "p50_latency_ms": 1638.698
+    },
+    "qwen2.5:0.5b|few_shot_v2|0.5|multiple|hi-en": {
+      "n": 1,
+      "exact_accuracy": 0.0,
+      "action_accuracy": 0.0,
+      "slot_accuracy": 0.5,
+      "p50_latency_ms": 734.14
+    },
+    "qwen2.5:0.5b|few_shot_v2|0.5|business_rule|en": {
+      "n": 3,
+      "exact_accuracy": 0.3333333333333333,
+      "action_accuracy": 0.3333333333333333,
+      "slot_accuracy": 0.9166666666666666,
+      "p50_latency_ms": 649.91
+    },
+    "qwen2.5:0.5b|few_shot_v2|0.5|ownership|en": {
+      "n": 1,
+      "exact_accuracy": 1.0,
+      "action_accuracy": 1.0,
+      "slot_accuracy": 1.0,
+      "p50_latency_ms": 335.659
+    }
+  }
+}
