@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="480" viewBox="0 0 1060 480">
+<rect width="1060" height="480" fill="#f5f7fa"/>
+<style>text{font:16px sans-serif;fill:#172b4d}.box{fill:white;stroke:#336699;stroke-width:2}.edge{stroke:#336699;stroke-width:2;fill:none;marker-end:url(#a)}</style>
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0L8,4L0,8" fill="#336699"/></marker></defs>
+<text x="30" y="35" font-weight="bold">Figure 1. ServiceMate V02 office desk — actual components</text>
+<rect class="box" x="30" y="90" width="190" height="90" rx="8"/><text x="45" y="123">CLI user interface</text><text x="45" y="151">sm.cli.main()</text>
+<rect class="box" x="280" y="80" width="270" height="110" rx="8"/><text x="295" y="111">Agent.turn / run_queue</text><text x="295" y="139">language.confirmation</text><text x="295" y="166">Pending consent + bounded loop</text>
+<rect class="box" x="630" y="80" width="380" height="110" rx="8"/><text x="645" y="111">Model.extract → local Ollama</text><text x="645" y="139">schema + prompts/*.txt + context()</text><text x="645" y="166">project_unused → validate</text>
+<rect class="box" x="280" y="270" width="270" height="100" rx="8"/><text x="295" y="303">Agent.call → Store methods</text><text x="295" y="331">Ownership, rules, retry, receipts</text><text x="295" y="357">Confirmed atomic mutations</text>
+<rect class="box" x="630" y="260" width="380" height="120" rx="8"/><text x="645" y="292">SQLite Store</text><text x="645" y="320">resources, records, receipts, events</text><text x="645" y="348">states: account + person + session</text><text x="645" y="372">facts: scoped, consented long-term memory</text>
+<path class="edge" d="M220,135H280"/><path class="edge" d="M550,115H630"/><path class="edge" d="M630,165H550"/><path class="edge" d="M410,190V270"/><path class="edge" d="M550,320H630"/>
+<text x="30" y="430">Audit.log → append-only JSONL: model/tool counts, provider tokens, latency, outcomes; no raw personal facts.</text>
+<text x="30" y="460">Modules: sm.nlu, sm.agent, sm.storage, sm.memory, sm.audit; servicemate.py provides the public facade.</text>
+</svg>

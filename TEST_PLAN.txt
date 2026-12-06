@@ -1,0 +1,53 @@
+FIXED LOCAL DEVELOPMENT AND FINAL-RUN PLAN — GROUP 109, V02
+
+Data: data/extraction_cases.json, 40 cases, hash in data/dataset.sha256.
+24 are 12 English/Hinglish matched pairs; 16 add missing-detail, multi-ask,
+business-rule, ownership, memory and scope coverage. Mixed-language share=30%.
+Each case includes the exact input and expected structured request(s).
+
+Separate validation: data/validation_cases.json, 24 newly authored paraphrases,
+8 Hinglish. Frozen before testing compact_v3. Not used for per-case tuning.
+This is a small new validation set, not an independently collected benchmark.
+
+Behavioral suite: test_system.py. Every test fixes synthetic data and asserts
+expected end state or response. Commands: python3 run_checks.py.
+Coverage and expected database end states:
+- Missing resource/date/time: ask for details; zero bookings.
+- Out-of-scope: scoped refusal; zero changes.
+- Two reads: two responses. Two changes: exactly one mutation per consent.
+- Restricted R3, unknown room, past date, out-of-hours: no mutation.
+- Owned cancellation: only that owned record cancelled; others untouched.
+- Other customer/person cancellation: no disclosure or cancellation.
+- Check -> confirm -> book: exactly one active slot record.
+- Availability race: losing actor creates no booking; no success claim.
+- Repeated confirmation / commit-before-response crash: exactly one mutation.
+- Restart pending action: same date retains pending consent/operation.
+- New session date: old confirmation expires, no mutation.
+- Returning synthetic customer: S1=2027-01-05, S2=2027-01-06, S3=2027-01-07,
+  with fresh interpreter starts; quiet -> morning replacement, then forgetting.
+- After forget/reopen: live fact and pending copies absent from full DB dump;
+  verified booking history remains; no raw preference values in audit logs.
+- Unreliable backend: injected transient failure recovers; three consecutive
+  failures open circuit and never claim success.
+- JSON/schema/ID/calendar attacks: rejected before tool execution.
+- V02 haan/nahi phrases: exact consent/decline works; compound modification
+  phrase 'haan but change the time' never approves an old action.
+- Context overload: retain current request or reject; bound and cuts logged.
+- Additional improvement: confirmation expiration across date boundary.
+
+Comparisons:
+- Baseline/reactive: same free/busy fixtures, three repeats each; expected DB
+  state, alternative offered and wall time logged (no LLM-quality claims).
+- Memory window/ranked and retrieval relevance/recency: retention/lost turns,
+  provider tokens for first-session queries and deterministic relevant rank.
+- LLMs/prompt versions/temperatures: full request exact match, action and slot
+  accuracy, hard categories, paired-language tokens, latency, repair outcomes.
+- Confirmation router: 12 exact/ambiguous English/Hinglish cases; model
+  classifier versus deterministic router, quality/tokens/wall time.
+- Reply rubric: 12 distinct reply branches, narrow automated 1-or-5 anchors;
+  not human fluency scoring or end-to-end conversation success.
+
+Final Prayogshala run: keep source/data/config frozen, record actual framework
+and model versions and machine environment, rerun README commands, preserve
+all logs unedited, and capture genuine environment screenshots. Do not present
+the development results as a completed Prayogshala run.
