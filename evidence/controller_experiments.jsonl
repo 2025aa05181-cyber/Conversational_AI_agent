@@ -1,0 +1,139 @@
+{"actions": ["book"], "event": "lifecycle", "run": "3ee9bdc80dc142b29bd366022352628a", "stage": "understand", "utc": "2026-12-05T06:18:48.721721+00:00"}
+{"action": "book", "additional_llm_tokens": 0, "event": "lifecycle", "run": "3ee9bdc80dc142b29bd366022352628a", "stage": "plan", "step": 0, "utc": "2026-12-05T06:18:48.722827+00:00"}
+{"attempt": 0, "event": "tool_call", "latency_ms": 0.079, "run": "3ee9bdc80dc142b29bd366022352628a", "status": "ok", "tool": "availability", "utc": "2026-12-05T06:18:48.723127+00:00"}
+{"additional_llm_tokens": 0, "available": true, "event": "lifecycle", "run": "3ee9bdc80dc142b29bd366022352628a", "stage": "observe", "utc": "2026-12-05T06:18:48.723274+00:00"}
+{"additional_llm_tokens": 0, "event": "lifecycle", "pending": true, "replies": 1, "run": "3ee9bdc80dc142b29bd366022352628a", "stage": "respond", "utc": "2026-12-05T06:18:48.724226+00:00"}
+{"attempt": 0, "event": "tool_call", "latency_ms": 0.702, "run": "3ee9bdc80dc142b29bd366022352628a", "status": "ok", "tool": "book", "utc": "2026-12-05T06:18:48.725163+00:00"}
+{"additional_llm_tokens": 0, "event": "lifecycle", "pending": false, "replies": 0, "run": "3ee9bdc80dc142b29bd366022352628a", "stage": "respond", "utc": "2026-12-05T06:18:48.726481+00:00"}
+{"alternative_offered": false, "booking_count": 1, "busy": false, "event": "baseline_result", "latency_ms": 5.252, "pattern": "react", "repeat": 0, "run": "3ee9bdc80dc142b29bd366022352628a", "state_correct": true, "utc": "2026-12-05T06:18:48.726673+00:00"}
+{"actions": ["book"], "event": "lifecycle", "run": "3ee9bdc80dc142b29bd366022352628a", "stage": "understand", "utc": "2026-12-05T06:18:48.734536+00:00"}
+{"action": "book", "additional_llm_tokens": 0, "event": "lifecycle", "run": "3ee9bdc80dc142b29bd366022352628a", "stage": "plan", "step": 0, "utc": "2026-12-05T06:18:48.734710+00:00"}
+{"attempt": 0, "event": "tool_call", "latency_ms": 0.048, "run": "3ee9bdc80dc142b29bd366022352628a", "status": "ok", "tool": "availability", "utc": "2026-12-05T06:18:48.734901+00:00"}
+{"additional_llm_tokens": 0, "available": true, "event": "lifecycle", "run": "3ee9bdc80dc142b29bd366022352628a", "stage": "observe", "utc": "2026-12-05T06:18:48.735025+00:00"}
+{"additional_llm_tokens": 0, "event": "lifecycle", "pending": true, "replies": 1, "run": "3ee9bdc80dc142b29bd366022352628a", "stage": "respond", "utc": "2026-12-05T06:18:48.735756+00:00"}
+{"attempt": 0, "event": "tool_call", "latency_ms": 0.666, "run": "3ee9bdc80dc142b29bd366022352628a", "status": "ok", "tool": "book", "utc": "2026-12-05T06:18:48.736614+00:00"}
+{"additional_llm_tokens": 0, "event": "lifecycle", "pending": false, "replies": 0, "run": "3ee9bdc80dc142b29bd366022352628a", "stage": "respond", "utc": "2026-12-05T06:18:48.737853+00:00"}
+{"alternative_offered": false, "booking_count": 1, "busy": false, "event": "baseline_result", "latency_ms": 3.553, "pattern": "react", "repeat": 1, "run": "3ee9bdc80dc142b29bd366022352628a", "state_correct": true, "utc": "2026-12-05T06:18:48.738022+00:00"}
+{"actions": ["book"], "event": "lifecycle", "run": "3ee9bdc80dc142b29bd366022352628a", "stage": "understand", "utc": "2026-12-05T06:18:48.745797+00:00"}
+{"action": "book", "additional_llm_tokens": 0, "event": "lifecycle", "run": "3ee9bdc80dc142b29bd366022352628a", "stage": "plan", "step": 0, "utc": "2026-12-05T06:18:48.745943+00:00"}
+{"attempt": 0, "event": "tool_call", "latency_ms": 0.05, "run": "3ee9bdc80dc142b29bd366022352628a", "status": "ok", "tool": "availability", "utc": "2026-12-05T06:18:48.746124+00:00"}
+{"additional_llm_tokens": 0, "available": true, "event": "lifecycle", "run": "3ee9bdc80dc142b29bd366022352628a", "stage": "observe", "utc": "2026-12-05T06:18:48.746251+00:00"}
+{"additional_llm_tokens": 0, "event": "lifecycle", "pending": true, "replies": 1, "run": "3ee9bdc80dc142b29bd366022352628a", "stage": "respond", "utc": "2026-12-05T06:18:48.747047+00:00"}
+{"attempt": 0, "event": "tool_call", "latency_ms": 0.667, "run": "3ee9bdc80dc142b29bd366022352628a", "status": "ok", "tool": "book", "utc": "2026-12-05T06:18:48.747928+00:00"}
+{"additional_llm_tokens": 0, "event": "lifecycle", "pending": false, "replies": 0, "run": "3ee9bdc80dc142b29bd366022352628a", "stage": "respond", "utc": "2026-12-05T06:18:48.749208+00:00"}
+{"alternative_offered": false, "booking_count": 1, "busy": false, "event": "baseline_result", "latency_ms": 3.757, "pattern": "react", "repeat": 2, "run": "3ee9bdc80dc142b29bd366022352628a", "state_correct": true, "utc": "2026-12-05T06:18:48.749550+00:00"}
+{"actions": ["book"], "event": "lifecycle", "run": "3ee9bdc80dc142b29bd366022352628a", "stage": "understand", "utc": "2026-12-05T06:18:48.757613+00:00"}
+{"action": "book", "additional_llm_tokens": 0, "event": "lifecycle", "run": "3ee9bdc80dc142b29bd366022352628a", "stage": "plan", "step": 0, "utc": "2026-12-05T06:18:48.757775+00:00"}
+{"attempt": 0, "event": "tool_call", "latency_ms": 0.051, "run": "3ee9bdc80dc142b29bd366022352628a", "status": "ok", "tool": "availability", "utc": "2026-12-05T06:18:48.757969+00:00"}
+{"additional_llm_tokens": 0, "available": true, "event": "lifecycle", "run": "3ee9bdc80dc142b29bd366022352628a", "stage": "observe", "utc": "2026-12-05T06:18:48.758102+00:00"}
+{"additional_llm_tokens": 0, "event": "lifecycle", "pending": true, "replies": 1, "run": "3ee9bdc80dc142b29bd366022352628a", "stage": "respond", "utc": "2026-12-05T06:18:48.758824+00:00"}
+{"attempt": 0, "event": "tool_call", "latency_ms": 0.665, "run": "3ee9bdc80dc142b29bd366022352628a", "status": "ok", "tool": "book", "utc": "2026-12-05T06:18:48.759688+00:00"}
+{"additional_llm_tokens": 0, "event": "lifecycle", "pending": false, "replies": 0, "run": "3ee9bdc80dc142b29bd366022352628a", "stage": "respond", "utc": "2026-12-05T06:18:48.761037+00:00"}
+{"actions": ["book"], "event": "lifecycle", "run": "3ee9bdc80dc142b29bd366022352628a", "stage": "understand", "utc": "2026-12-05T06:18:48.761376+00:00"}
+{"action": "book", "additional_llm_tokens": 0, "event": "lifecycle", "run": "3ee9bdc80dc142b29bd366022352628a", "stage": "plan", "step": 0, "utc": "2026-12-05T06:18:48.761571+00:00"}
+{"attempt": 0, "event": "tool_call", "latency_ms": 0.027, "run": "3ee9bdc80dc142b29bd366022352628a", "status": "ok", "tool": "availability", "utc": "2026-12-05T06:18:48.761739+00:00"}
+{"additional_llm_tokens": 0, "available": false, "event": "lifecycle", "run": "3ee9bdc80dc142b29bd366022352628a", "stage": "observe", "utc": "2026-12-05T06:18:48.761979+00:00"}
+{"attempt": 0, "event": "tool_call", "latency_ms": 0.023, "run": "3ee9bdc80dc142b29bd366022352628a", "status": "ok", "tool": "availability", "utc": "2026-12-05T06:18:48.762196+00:00"}
+{"additional_llm_tokens": 0, "event": "lifecycle", "pending": false, "replies": 1, "run": "3ee9bdc80dc142b29bd366022352628a", "stage": "respond", "utc": "2026-12-05T06:18:48.763094+00:00"}
+{"alternative_offered": true, "booking_count": 0, "busy": true, "event": "baseline_result", "latency_ms": 1.961, "pattern": "react", "repeat": 0, "run": "3ee9bdc80dc142b29bd366022352628a", "state_correct": true, "utc": "2026-12-05T06:18:48.763341+00:00"}
+{"actions": ["book"], "event": "lifecycle", "run": "3ee9bdc80dc142b29bd366022352628a", "stage": "understand", "utc": "2026-12-05T06:18:48.771139+00:00"}
+{"action": "book", "additional_llm_tokens": 0, "event": "lifecycle", "run": "3ee9bdc80dc142b29bd366022352628a", "stage": "plan", "step": 0, "utc": "2026-12-05T06:18:48.771343+00:00"}
+{"attempt": 0, "event": "tool_call", "latency_ms": 0.047, "run": "3ee9bdc80dc142b29bd366022352628a", "status": "ok", "tool": "availability", "utc": "2026-12-05T06:18:48.771607+00:00"}
+{"additional_llm_tokens": 0, "available": true, "event": "lifecycle", "run": "3ee9bdc80dc142b29bd366022352628a", "stage": "observe", "utc": "2026-12-05T06:18:48.771829+00:00"}
+{"additional_llm_tokens": 0, "event": "lifecycle", "pending": true, "replies": 1, "run": "3ee9bdc80dc142b29bd366022352628a", "stage": "respond", "utc": "2026-12-05T06:18:48.772867+00:00"}
+{"attempt": 0, "event": "tool_call", "latency_ms": 0.901, "run": "3ee9bdc80dc142b29bd366022352628a", "status": "ok", "tool": "book", "utc": "2026-12-05T06:18:48.773998+00:00"}
+{"additional_llm_tokens": 0, "event": "lifecycle", "pending": false, "replies": 0, "run": "3ee9bdc80dc142b29bd366022352628a", "stage": "respond", "utc": "2026-12-05T06:18:48.775339+00:00"}
+{"actions": ["book"], "event": "lifecycle", "run": "3ee9bdc80dc142b29bd366022352628a", "stage": "understand", "utc": "2026-12-05T06:18:48.775539+00:00"}
+{"action": "book", "additional_llm_tokens": 0, "event": "lifecycle", "run": "3ee9bdc80dc142b29bd366022352628a", "stage": "plan", "step": 0, "utc": "2026-12-05T06:18:48.775668+00:00"}
+{"attempt": 0, "event": "tool_call", "latency_ms": 0.026, "run": "3ee9bdc80dc142b29bd366022352628a", "status": "ok", "tool": "availability", "utc": "2026-12-05T06:18:48.775826+00:00"}
+{"additional_llm_tokens": 0, "available": false, "event": "lifecycle", "run": "3ee9bdc80dc142b29bd366022352628a", "stage": "observe", "utc": "2026-12-05T06:18:48.775948+00:00"}
+{"attempt": 0, "event": "tool_call", "latency_ms": 0.022, "run": "3ee9bdc80dc142b29bd366022352628a", "status": "ok", "tool": "availability", "utc": "2026-12-05T06:18:48.776092+00:00"}
+{"additional_llm_tokens": 0, "event": "lifecycle", "pending": false, "replies": 1, "run": "3ee9bdc80dc142b29bd366022352628a", "stage": "respond", "utc": "2026-12-05T06:18:48.776782+00:00"}
+{"alternative_offered": true, "booking_count": 0, "busy": true, "event": "baseline_result", "latency_ms": 1.442, "pattern": "react", "repeat": 1, "run": "3ee9bdc80dc142b29bd366022352628a", "state_correct": true, "utc": "2026-12-05T06:18:48.776976+00:00"}
+{"actions": ["book"], "event": "lifecycle", "run": "3ee9bdc80dc142b29bd366022352628a", "stage": "understand", "utc": "2026-12-05T06:18:48.784420+00:00"}
+{"action": "book", "additional_llm_tokens": 0, "event": "lifecycle", "run": "3ee9bdc80dc142b29bd366022352628a", "stage": "plan", "step": 0, "utc": "2026-12-05T06:18:48.784586+00:00"}
+{"attempt": 0, "event": "tool_call", "latency_ms": 0.047, "run": "3ee9bdc80dc142b29bd366022352628a", "status": "ok", "tool": "availability", "utc": "2026-12-05T06:18:48.784826+00:00"}
+{"additional_llm_tokens": 0, "available": true, "event": "lifecycle", "run": "3ee9bdc80dc142b29bd366022352628a", "stage": "observe", "utc": "2026-12-05T06:18:48.785038+00:00"}
+{"additional_llm_tokens": 0, "event": "lifecycle", "pending": true, "replies": 1, "run": "3ee9bdc80dc142b29bd366022352628a", "stage": "respond", "utc": "2026-12-05T06:18:48.785814+00:00"}
+{"attempt": 0, "event": "tool_call", "latency_ms": 0.782, "run": "3ee9bdc80dc142b29bd366022352628a", "status": "ok", "tool": "book", "utc": "2026-12-05T06:18:48.786867+00:00"}
+{"additional_llm_tokens": 0, "event": "lifecycle", "pending": false, "replies": 0, "run": "3ee9bdc80dc142b29bd366022352628a", "stage": "respond", "utc": "2026-12-05T06:18:48.788063+00:00"}
+{"actions": ["book"], "event": "lifecycle", "run": "3ee9bdc80dc142b29bd366022352628a", "stage": "understand", "utc": "2026-12-05T06:18:48.788247+00:00"}
+{"action": "book", "additional_llm_tokens": 0, "event": "lifecycle", "run": "3ee9bdc80dc142b29bd366022352628a", "stage": "plan", "step": 0, "utc": "2026-12-05T06:18:48.788396+00:00"}
+{"attempt": 0, "event": "tool_call", "latency_ms": 0.032, "run": "3ee9bdc80dc142b29bd366022352628a", "status": "ok", "tool": "availability", "utc": "2026-12-05T06:18:48.788635+00:00"}
+{"additional_llm_tokens": 0, "available": false, "event": "lifecycle", "run": "3ee9bdc80dc142b29bd366022352628a", "stage": "observe", "utc": "2026-12-05T06:18:48.788772+00:00"}
+{"attempt": 0, "event": "tool_call", "latency_ms": 0.026, "run": "3ee9bdc80dc142b29bd366022352628a", "status": "ok", "tool": "availability", "utc": "2026-12-05T06:18:48.788947+00:00"}
+{"additional_llm_tokens": 0, "event": "lifecycle", "pending": false, "replies": 1, "run": "3ee9bdc80dc142b29bd366022352628a", "stage": "respond", "utc": "2026-12-05T06:18:48.789678+00:00"}
+{"alternative_offered": true, "booking_count": 0, "busy": true, "event": "baseline_result", "latency_ms": 1.637, "pattern": "react", "repeat": 2, "run": "3ee9bdc80dc142b29bd366022352628a", "state_correct": true, "utc": "2026-12-05T06:18:48.789879+00:00"}
+{"actions": ["book"], "event": "lifecycle", "run": "3ee9bdc80dc142b29bd366022352628a", "stage": "understand", "utc": "2026-12-05T06:18:48.797738+00:00"}
+{"action": "book", "additional_llm_tokens": 0, "event": "lifecycle", "run": "3ee9bdc80dc142b29bd366022352628a", "stage": "plan", "step": 0, "utc": "2026-12-05T06:18:48.797921+00:00"}
+{"additional_llm_tokens": 0, "event": "lifecycle", "pending": true, "replies": 1, "run": "3ee9bdc80dc142b29bd366022352628a", "stage": "respond", "utc": "2026-12-05T06:18:48.798626+00:00"}
+{"attempt": 0, "event": "tool_call", "latency_ms": 0.69, "run": "3ee9bdc80dc142b29bd366022352628a", "status": "ok", "tool": "book", "utc": "2026-12-05T06:18:48.799552+00:00"}
+{"additional_llm_tokens": 0, "event": "lifecycle", "pending": false, "replies": 0, "run": "3ee9bdc80dc142b29bd366022352628a", "stage": "respond", "utc": "2026-12-05T06:18:48.800862+00:00"}
+{"alternative_offered": false, "booking_count": 1, "busy": false, "event": "baseline_result", "latency_ms": 3.365, "pattern": "single_step", "repeat": 0, "run": "3ee9bdc80dc142b29bd366022352628a", "state_correct": true, "utc": "2026-12-05T06:18:48.801061+00:00"}
+{"actions": ["book"], "event": "lifecycle", "run": "3ee9bdc80dc142b29bd366022352628a", "stage": "understand", "utc": "2026-12-05T06:18:48.809308+00:00"}
+{"action": "book", "additional_llm_tokens": 0, "event": "lifecycle", "run": "3ee9bdc80dc142b29bd366022352628a", "stage": "plan", "step": 0, "utc": "2026-12-05T06:18:48.809501+00:00"}
+{"additional_llm_tokens": 0, "event": "lifecycle", "pending": true, "replies": 1, "run": "3ee9bdc80dc142b29bd366022352628a", "stage": "respond", "utc": "2026-12-05T06:18:48.810214+00:00"}
+{"attempt": 0, "event": "tool_call", "latency_ms": 0.704, "run": "3ee9bdc80dc142b29bd366022352628a", "status": "ok", "tool": "book", "utc": "2026-12-05T06:18:48.811122+00:00"}
+{"additional_llm_tokens": 0, "event": "lifecycle", "pending": false, "replies": 0, "run": "3ee9bdc80dc142b29bd366022352628a", "stage": "respond", "utc": "2026-12-05T06:18:48.812538+00:00"}
+{"alternative_offered": false, "booking_count": 1, "busy": false, "event": "baseline_result", "latency_ms": 3.555, "pattern": "single_step", "repeat": 1, "run": "3ee9bdc80dc142b29bd366022352628a", "state_correct": true, "utc": "2026-12-05T06:18:48.812830+00:00"}
+{"actions": ["book"], "event": "lifecycle", "run": "3ee9bdc80dc142b29bd366022352628a", "stage": "understand", "utc": "2026-12-05T06:18:48.821211+00:00"}
+{"action": "book", "additional_llm_tokens": 0, "event": "lifecycle", "run": "3ee9bdc80dc142b29bd366022352628a", "stage": "plan", "step": 0, "utc": "2026-12-05T06:18:48.821351+00:00"}
+{"additional_llm_tokens": 0, "event": "lifecycle", "pending": true, "replies": 1, "run": "3ee9bdc80dc142b29bd366022352628a", "stage": "respond", "utc": "2026-12-05T06:18:48.822211+00:00"}
+{"attempt": 0, "event": "tool_call", "latency_ms": 0.667, "run": "3ee9bdc80dc142b29bd366022352628a", "status": "ok", "tool": "book", "utc": "2026-12-05T06:18:48.823080+00:00"}
+{"additional_llm_tokens": 0, "event": "lifecycle", "pending": false, "replies": 0, "run": "3ee9bdc80dc142b29bd366022352628a", "stage": "respond", "utc": "2026-12-05T06:18:48.824429+00:00"}
+{"alternative_offered": false, "booking_count": 1, "busy": false, "event": "baseline_result", "latency_ms": 3.44, "pattern": "single_step", "repeat": 2, "run": "3ee9bdc80dc142b29bd366022352628a", "state_correct": true, "utc": "2026-12-05T06:18:48.824603+00:00"}
+{"actions": ["book"], "event": "lifecycle", "run": "3ee9bdc80dc142b29bd366022352628a", "stage": "understand", "utc": "2026-12-05T06:18:48.836638+00:00"}
+{"action": "book", "additional_llm_tokens": 0, "event": "lifecycle", "run": "3ee9bdc80dc142b29bd366022352628a", "stage": "plan", "step": 0, "utc": "2026-12-05T06:18:48.836836+00:00"}
+{"attempt": 0, "event": "tool_call", "latency_ms": 0.051, "run": "3ee9bdc80dc142b29bd366022352628a", "status": "ok", "tool": "availability", "utc": "2026-12-05T06:18:48.837052+00:00"}
+{"additional_llm_tokens": 0, "available": true, "event": "lifecycle", "run": "3ee9bdc80dc142b29bd366022352628a", "stage": "observe", "utc": "2026-12-05T06:18:48.837220+00:00"}
+{"additional_llm_tokens": 0, "event": "lifecycle", "pending": true, "replies": 1, "run": "3ee9bdc80dc142b29bd366022352628a", "stage": "respond", "utc": "2026-12-05T06:18:48.838664+00:00"}
+{"attempt": 0, "event": "tool_call", "latency_ms": 7.936, "run": "3ee9bdc80dc142b29bd366022352628a", "status": "ok", "tool": "book", "utc": "2026-12-05T06:18:48.846955+00:00"}
+{"additional_llm_tokens": 0, "event": "lifecycle", "pending": false, "replies": 0, "run": "3ee9bdc80dc142b29bd366022352628a", "stage": "respond", "utc": "2026-12-05T06:18:48.848921+00:00"}
+{"actions": ["book"], "event": "lifecycle", "run": "3ee9bdc80dc142b29bd366022352628a", "stage": "understand", "utc": "2026-12-05T06:18:48.849087+00:00"}
+{"action": "book", "additional_llm_tokens": 0, "event": "lifecycle", "run": "3ee9bdc80dc142b29bd366022352628a", "stage": "plan", "step": 0, "utc": "2026-12-05T06:18:48.849177+00:00"}
+{"additional_llm_tokens": 0, "event": "lifecycle", "pending": true, "replies": 1, "run": "3ee9bdc80dc142b29bd366022352628a", "stage": "respond", "utc": "2026-12-05T06:18:48.849843+00:00"}
+{"attempt": 0, "event": "tool_call", "latency_ms": 0.037, "run": "3ee9bdc80dc142b29bd366022352628a", "status": "business_refusal", "tool": "book", "utc": "2026-12-05T06:18:48.850152+00:00"}
+{"alternative_offered": false, "booking_count": 0, "busy": true, "event": "baseline_result", "latency_ms": 1.222, "pattern": "single_step", "repeat": 0, "run": "3ee9bdc80dc142b29bd366022352628a", "state_correct": true, "utc": "2026-12-05T06:18:48.850429+00:00"}
+{"actions": ["book"], "event": "lifecycle", "run": "3ee9bdc80dc142b29bd366022352628a", "stage": "understand", "utc": "2026-12-05T06:18:48.859127+00:00"}
+{"action": "book", "additional_llm_tokens": 0, "event": "lifecycle", "run": "3ee9bdc80dc142b29bd366022352628a", "stage": "plan", "step": 0, "utc": "2026-12-05T06:18:48.859284+00:00"}
+{"attempt": 0, "event": "tool_call", "latency_ms": 0.047, "run": "3ee9bdc80dc142b29bd366022352628a", "status": "ok", "tool": "availability", "utc": "2026-12-05T06:18:48.859472+00:00"}
+{"additional_llm_tokens": 0, "available": true, "event": "lifecycle", "run": "3ee9bdc80dc142b29bd366022352628a", "stage": "observe", "utc": "2026-12-05T06:18:48.859725+00:00"}
+{"additional_llm_tokens": 0, "event": "lifecycle", "pending": true, "replies": 1, "run": "3ee9bdc80dc142b29bd366022352628a", "stage": "respond", "utc": "2026-12-05T06:18:48.860463+00:00"}
+{"attempt": 0, "event": "tool_call", "latency_ms": 0.644, "run": "3ee9bdc80dc142b29bd366022352628a", "status": "ok", "tool": "book", "utc": "2026-12-05T06:18:48.861274+00:00"}
+{"additional_llm_tokens": 0, "event": "lifecycle", "pending": false, "replies": 0, "run": "3ee9bdc80dc142b29bd366022352628a", "stage": "respond", "utc": "2026-12-05T06:18:48.862474+00:00"}
+{"actions": ["book"], "event": "lifecycle", "run": "3ee9bdc80dc142b29bd366022352628a", "stage": "understand", "utc": "2026-12-05T06:18:48.862633+00:00"}
+{"action": "book", "additional_llm_tokens": 0, "event": "lifecycle", "run": "3ee9bdc80dc142b29bd366022352628a", "stage": "plan", "step": 0, "utc": "2026-12-05T06:18:48.862755+00:00"}
+{"additional_llm_tokens": 0, "event": "lifecycle", "pending": true, "replies": 1, "run": "3ee9bdc80dc142b29bd366022352628a", "stage": "respond", "utc": "2026-12-05T06:18:48.863792+00:00"}
+{"attempt": 0, "event": "tool_call", "latency_ms": 0.036, "run": "3ee9bdc80dc142b29bd366022352628a", "status": "business_refusal", "tool": "book", "utc": "2026-12-05T06:18:48.864012+00:00"}
+{"alternative_offered": false, "booking_count": 0, "busy": true, "event": "baseline_result", "latency_ms": 1.536, "pattern": "single_step", "repeat": 1, "run": "3ee9bdc80dc142b29bd366022352628a", "state_correct": true, "utc": "2026-12-05T06:18:48.864147+00:00"}
+{"actions": ["book"], "event": "lifecycle", "run": "3ee9bdc80dc142b29bd366022352628a", "stage": "understand", "utc": "2026-12-05T06:18:48.872579+00:00"}
+{"action": "book", "additional_llm_tokens": 0, "event": "lifecycle", "run": "3ee9bdc80dc142b29bd366022352628a", "stage": "plan", "step": 0, "utc": "2026-12-05T06:18:48.872736+00:00"}
+{"attempt": 0, "event": "tool_call", "latency_ms": 0.049, "run": "3ee9bdc80dc142b29bd366022352628a", "status": "ok", "tool": "availability", "utc": "2026-12-05T06:18:48.872921+00:00"}
+{"additional_llm_tokens": 0, "available": true, "event": "lifecycle", "run": "3ee9bdc80dc142b29bd366022352628a", "stage": "observe", "utc": "2026-12-05T06:18:48.873092+00:00"}
+{"additional_llm_tokens": 0, "event": "lifecycle", "pending": true, "replies": 1, "run": "3ee9bdc80dc142b29bd366022352628a", "stage": "respond", "utc": "2026-12-05T06:18:48.874000+00:00"}
+{"attempt": 0, "event": "tool_call", "latency_ms": 0.737, "run": "3ee9bdc80dc142b29bd366022352628a", "status": "ok", "tool": "book", "utc": "2026-12-05T06:18:48.874913+00:00"}
+{"additional_llm_tokens": 0, "event": "lifecycle", "pending": false, "replies": 0, "run": "3ee9bdc80dc142b29bd366022352628a", "stage": "respond", "utc": "2026-12-05T06:18:48.876974+00:00"}
+{"actions": ["book"], "event": "lifecycle", "run": "3ee9bdc80dc142b29bd366022352628a", "stage": "understand", "utc": "2026-12-05T06:18:48.877224+00:00"}
+{"action": "book", "additional_llm_tokens": 0, "event": "lifecycle", "run": "3ee9bdc80dc142b29bd366022352628a", "stage": "plan", "step": 0, "utc": "2026-12-05T06:18:48.877438+00:00"}
+{"additional_llm_tokens": 0, "event": "lifecycle", "pending": true, "replies": 1, "run": "3ee9bdc80dc142b29bd366022352628a", "stage": "respond", "utc": "2026-12-05T06:18:48.878299+00:00"}
+{"attempt": 0, "event": "tool_call", "latency_ms": 0.033, "run": "3ee9bdc80dc142b29bd366022352628a", "status": "business_refusal", "tool": "book", "utc": "2026-12-05T06:18:48.878500+00:00"}
+{"alternative_offered": false, "booking_count": 0, "busy": true, "event": "baseline_result", "latency_ms": 1.46, "pattern": "single_step", "repeat": 2, "run": "3ee9bdc80dc142b29bd366022352628a", "state_correct": true, "utc": "2026-12-05T06:18:48.878671+00:00"}
+{"budget": 8192, "current_bytes": 33, "cut": [], "event": "memory_context_result", "framing_reserve": 256, "interpretation": "UTF-8 byte bound and fact inclusion only; not LLM token or recall accuracy", "kept": ["fact", "history", "history", "history", "history", "history", "history", "history", "history"], "reply_reserve": 400, "retained_consent_fact": true, "run": "3ee9bdc80dc142b29bd366022352628a", "strategy": "ranked", "system_bytes": 1111, "utc": "2026-12-05T06:18:48.879625+00:00", "utf8_byte_bound": 1709}
+{"budget": 8192, "current_bytes": 33, "cut": [], "event": "memory_context_result", "framing_reserve": 256, "interpretation": "UTF-8 byte bound and fact inclusion only; not LLM token or recall accuracy", "kept": ["history", "history", "history", "history"], "reply_reserve": 400, "retained_consent_fact": false, "run": "3ee9bdc80dc142b29bd366022352628a", "strategy": "window", "system_bytes": 1111, "utc": "2026-12-05T06:18:48.879858+00:00", "utf8_byte_bound": 1394}
+{"actions": ["remember"], "event": "lifecycle", "run": "3ee9bdc80dc142b29bd366022352628a", "stage": "understand", "utc": "2026-12-05T06:18:48.886906+00:00"}
+{"action": "remember", "additional_llm_tokens": 0, "event": "lifecycle", "run": "3ee9bdc80dc142b29bd366022352628a", "stage": "plan", "step": 0, "utc": "2026-12-05T06:18:48.887287+00:00"}
+{"additional_llm_tokens": 0, "event": "lifecycle", "pending": true, "replies": 1, "run": "3ee9bdc80dc142b29bd366022352628a", "stage": "respond", "utc": "2026-12-05T06:18:48.888420+00:00"}
+{"attempt": 0, "event": "tool_call", "latency_ms": 0.673, "run": "3ee9bdc80dc142b29bd366022352628a", "status": "ok", "tool": "remember", "utc": "2026-12-05T06:18:48.889343+00:00"}
+{"additional_llm_tokens": 0, "event": "lifecycle", "pending": false, "replies": 0, "run": "3ee9bdc80dc142b29bd366022352628a", "stage": "respond", "utc": "2026-12-05T06:18:48.890545+00:00"}
+{"actions": ["remember"], "event": "lifecycle", "run": "3ee9bdc80dc142b29bd366022352628a", "stage": "understand", "utc": "2026-12-05T06:18:48.890724+00:00"}
+{"action": "remember", "additional_llm_tokens": 0, "event": "lifecycle", "run": "3ee9bdc80dc142b29bd366022352628a", "stage": "plan", "step": 0, "utc": "2026-12-05T06:18:48.890849+00:00"}
+{"additional_llm_tokens": 0, "event": "lifecycle", "pending": true, "replies": 1, "run": "3ee9bdc80dc142b29bd366022352628a", "stage": "respond", "utc": "2026-12-05T06:18:48.891781+00:00"}
+{"attempt": 0, "event": "tool_call", "latency_ms": 0.549, "run": "3ee9bdc80dc142b29bd366022352628a", "status": "ok", "tool": "remember", "utc": "2026-12-05T06:18:48.892532+00:00"}
+{"additional_llm_tokens": 0, "event": "lifecycle", "pending": false, "replies": 0, "run": "3ee9bdc80dc142b29bd366022352628a", "stage": "respond", "utc": "2026-12-05T06:18:48.893750+00:00"}
+{"actions": ["remember"], "event": "lifecycle", "run": "3ee9bdc80dc142b29bd366022352628a", "stage": "understand", "utc": "2026-12-05T06:18:48.893916+00:00"}
+{"action": "remember", "additional_llm_tokens": 0, "event": "lifecycle", "run": "3ee9bdc80dc142b29bd366022352628a", "stage": "plan", "step": 0, "utc": "2026-12-05T06:18:48.894035+00:00"}
+{"additional_llm_tokens": 0, "event": "lifecycle", "pending": true, "replies": 1, "run": "3ee9bdc80dc142b29bd366022352628a", "stage": "respond", "utc": "2026-12-05T06:18:48.894750+00:00"}
+{"attempt": 0, "event": "tool_call", "latency_ms": 0.764, "run": "3ee9bdc80dc142b29bd366022352628a", "status": "ok", "tool": "remember", "utc": "2026-12-05T06:18:48.895850+00:00"}
+{"additional_llm_tokens": 0, "event": "lifecycle", "pending": false, "replies": 0, "run": "3ee9bdc80dc142b29bd366022352628a", "stage": "respond", "utc": "2026-12-05T06:18:48.897236+00:00"}
+{"event": "retrieval_result", "ranking": "relevance", "relevant_rank": 1, "run": "3ee9bdc80dc142b29bd366022352628a", "utc": "2026-12-05T06:18:48.897510+00:00"}
+{"event": "retrieval_result", "ranking": "recency", "relevant_rank": 3, "run": "3ee9bdc80dc142b29bd366022352628a", "utc": "2026-12-05T06:18:48.897691+00:00"}

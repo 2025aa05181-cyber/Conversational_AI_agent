@@ -1,0 +1,13 @@
+{
+  "run": "0090f92fb2994dd4b7a37c51a73089e2",
+  "sample_size": 12,
+  "selection": "one per distinct clarification/read/refusal/confirmation branch",
+  "scale": "1=criterion not met, 5=criterion met; binary automated anchors",
+  "averages": {
+    "grounding": 5.0,
+    "required_information": 5.0,
+    "conciseness": 5.0,
+    "mutation_safety": 5.0
+  },
+  "limitations": "Narrow branch checks on templated replies; not human judgement, not LLM end-to-end quality, no Hinglish fluency rating."
+}

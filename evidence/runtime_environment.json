@@ -1,0 +1,15 @@
+{
+  "python": "3.9.6",
+  "sqlite": "3.51.0",
+  "os": "Darwin",
+  "os_version": "26.7.3",
+  "machine": "arm64",
+  "ollama": {
+    "version": "0.40.20"
+  },
+  "batch_size": 1,
+  "inference_transport": "local HTTP; urllib standard library",
+  "application_source_sha256": "e0cf8d6c014aeac297767ac6ed1908fbfc68f3e791ff41a5021c8e517ebd4fef",
+  "dependencies": "Python stdlib; no pip packages",
+  "execution_location": "local machine; not BITS Prayogshala"
+}

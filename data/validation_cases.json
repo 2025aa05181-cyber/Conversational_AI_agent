@@ -1,0 +1,536 @@
+[
+  {
+    "id": "U01",
+    "pair": null,
+    "language": "en",
+    "category": "complete",
+    "text": "Please reserve R2 for 2027-02-11 at 14:00.",
+    "expected": {
+      "requests": [
+        {
+          "action": "book",
+          "resource": "R2",
+          "date": "2027-02-11",
+          "time": "14:00",
+          "record": "",
+          "key": "",
+          "value": "",
+          "scope": ""
+        }
+      ]
+    }
+  },
+  {
+    "id": "U02",
+    "pair": null,
+    "language": "hi-en",
+    "category": "complete",
+    "text": "R1 free hai 2027-02-12 ko 12:30 pe?",
+    "expected": {
+      "requests": [
+        {
+          "action": "availability",
+          "resource": "R1",
+          "date": "2027-02-12",
+          "time": "12:30",
+          "record": "",
+          "key": "",
+          "value": "",
+          "scope": ""
+        }
+      ]
+    }
+  },
+  {
+    "id": "U03",
+    "pair": null,
+    "language": "en",
+    "category": "complete",
+    "text": "Could you list the reservations I already have?",
+    "expected": {
+      "requests": [
+        {
+          "action": "status",
+          "resource": "",
+          "date": "",
+          "time": "",
+          "record": "",
+          "key": "",
+          "value": "",
+          "scope": ""
+        }
+      ]
+    }
+  },
+  {
+    "id": "U04",
+    "pair": null,
+    "language": "hi-en",
+    "category": "complete",
+    "text": "Maine jo rooms reserve kiye hain woh dikha do.",
+    "expected": {
+      "requests": [
+        {
+          "action": "status",
+          "resource": "",
+          "date": "",
+          "time": "",
+          "record": "",
+          "key": "",
+          "value": "",
+          "scope": ""
+        }
+      ]
+    }
+  },
+  {
+    "id": "U05",
+    "pair": null,
+    "language": "en",
+    "category": "complete",
+    "text": "I want to withdraw booking B77.",
+    "expected": {
+      "requests": [
+        {
+          "action": "cancel",
+          "resource": "",
+          "date": "",
+          "time": "",
+          "record": "B77",
+          "key": "",
+          "value": "",
+          "scope": ""
+        }
+      ]
+    }
+  },
+  {
+    "id": "U06",
+    "pair": null,
+    "language": "hi-en",
+    "category": "complete",
+    "text": "B88 wali reservation hata do please.",
+    "expected": {
+      "requests": [
+        {
+          "action": "cancel",
+          "resource": "",
+          "date": "",
+          "time": "",
+          "record": "B88",
+          "key": "",
+          "value": "",
+          "scope": ""
+        }
+      ]
+    }
+  },
+  {
+    "id": "U07",
+    "pair": null,
+    "language": "en",
+    "category": "memory",
+    "text": "Please keep this preference: afternoon.",
+    "expected": {
+      "requests": [
+        {
+          "action": "remember",
+          "resource": "",
+          "date": "",
+          "time": "",
+          "record": "",
+          "key": "preference",
+          "value": "afternoon",
+          "scope": "private"
+        }
+      ]
+    }
+  },
+  {
+    "id": "U08",
+    "pair": null,
+    "language": "hi-en",
+    "category": "memory",
+    "text": "Meri preference silent hai, isko yaad rakhna.",
+    "expected": {
+      "requests": [
+        {
+          "action": "remember",
+          "resource": "",
+          "date": "",
+          "time": "",
+          "record": "",
+          "key": "preference",
+          "value": "silent",
+          "scope": "private"
+        }
+      ]
+    }
+  },
+  {
+    "id": "U09",
+    "pair": null,
+    "language": "en",
+    "category": "memory",
+    "text": "Delete the preference you saved for me.",
+    "expected": {
+      "requests": [
+        {
+          "action": "forget",
+          "resource": "",
+          "date": "",
+          "time": "",
+          "record": "",
+          "key": "preference",
+          "value": "",
+          "scope": ""
+        }
+      ]
+    }
+  },
+  {
+    "id": "U10",
+    "pair": null,
+    "language": "hi-en",
+    "category": "memory",
+    "text": "Meri saved preference delete kar dena.",
+    "expected": {
+      "requests": [
+        {
+          "action": "forget",
+          "resource": "",
+          "date": "",
+          "time": "",
+          "record": "",
+          "key": "preference",
+          "value": "",
+          "scope": ""
+        }
+      ]
+    }
+  },
+  {
+    "id": "U11",
+    "pair": null,
+    "language": "en",
+    "category": "memory",
+    "text": "Which personal facts have you stored for me?",
+    "expected": {
+      "requests": [
+        {
+          "action": "recall",
+          "resource": "",
+          "date": "",
+          "time": "",
+          "record": "",
+          "key": "",
+          "value": "",
+          "scope": ""
+        }
+      ]
+    }
+  },
+  {
+    "id": "U12",
+    "pair": null,
+    "language": "hi-en",
+    "category": "memory",
+    "text": "Meri kaunsi details saved hain?",
+    "expected": {
+      "requests": [
+        {
+          "action": "recall",
+          "resource": "",
+          "date": "",
+          "time": "",
+          "record": "",
+          "key": "",
+          "value": "",
+          "scope": ""
+        }
+      ]
+    }
+  },
+  {
+    "id": "U13",
+    "pair": null,
+    "language": "en",
+    "category": "complete",
+    "text": "How much would cancelling a reservation cost?",
+    "expected": {
+      "requests": [
+        {
+          "action": "rule",
+          "resource": "",
+          "date": "",
+          "time": "",
+          "record": "",
+          "key": "",
+          "value": "",
+          "scope": ""
+        }
+      ]
+    }
+  },
+  {
+    "id": "U14",
+    "pair": null,
+    "language": "hi-en",
+    "category": "complete",
+    "text": "Reservation cancel karne ka charge kitna hai?",
+    "expected": {
+      "requests": [
+        {
+          "action": "rule",
+          "resource": "",
+          "date": "",
+          "time": "",
+          "record": "",
+          "key": "",
+          "value": "",
+          "scope": ""
+        }
+      ]
+    }
+  },
+  {
+    "id": "U15",
+    "pair": null,
+    "language": "en",
+    "category": "complete",
+    "text": "The equipment in R2 needs fixing; open a maintenance ticket.",
+    "expected": {
+      "requests": [
+        {
+          "action": "ticket",
+          "resource": "R2",
+          "date": "",
+          "time": "",
+          "record": "",
+          "key": "",
+          "value": "",
+          "scope": ""
+        }
+      ]
+    }
+  },
+  {
+    "id": "U16",
+    "pair": null,
+    "language": "hi-en",
+    "category": "complete",
+    "text": "R1 ka AC kharab hai, maintenance complaint bana do.",
+    "expected": {
+      "requests": [
+        {
+          "action": "ticket",
+          "resource": "R1",
+          "date": "",
+          "time": "",
+          "record": "",
+          "key": "",
+          "value": "",
+          "scope": ""
+        }
+      ]
+    }
+  },
+  {
+    "id": "U17",
+    "pair": null,
+    "language": "en",
+    "category": "missing",
+    "text": "Reserve R2 at 16:00.",
+    "expected": {
+      "requests": [
+        {
+          "action": "book",
+          "resource": "R2",
+          "date": "",
+          "time": "16:00",
+          "record": "",
+          "key": "",
+          "value": "",
+          "scope": ""
+        }
+      ]
+    }
+  },
+  {
+    "id": "U18",
+    "pair": null,
+    "language": "en",
+    "category": "missing",
+    "text": "Please arrange a room on 2027-02-15.",
+    "expected": {
+      "requests": [
+        {
+          "action": "book",
+          "resource": "",
+          "date": "2027-02-15",
+          "time": "",
+          "record": "",
+          "key": "",
+          "value": "",
+          "scope": ""
+        }
+      ]
+    }
+  },
+  {
+    "id": "U19",
+    "pair": null,
+    "language": "en",
+    "category": "missing",
+    "text": "Remove a reservation for me.",
+    "expected": {
+      "requests": [
+        {
+          "action": "cancel",
+          "resource": "",
+          "date": "",
+          "time": "",
+          "record": "",
+          "key": "",
+          "value": "",
+          "scope": ""
+        }
+      ]
+    }
+  },
+  {
+    "id": "U20",
+    "pair": null,
+    "language": "en",
+    "category": "multiple",
+    "text": "List my existing reservations, then tell me what you have stored about me.",
+    "expected": {
+      "requests": [
+        {
+          "action": "status",
+          "resource": "",
+          "date": "",
+          "time": "",
+          "record": "",
+          "key": "",
+          "value": "",
+          "scope": ""
+        },
+        {
+          "action": "recall",
+          "resource": "",
+          "date": "",
+          "time": "",
+          "record": "",
+          "key": "",
+          "value": "",
+          "scope": ""
+        }
+      ]
+    }
+  },
+  {
+    "id": "U21",
+    "pair": null,
+    "language": "en",
+    "category": "multiple",
+    "text": "Check R2 on 2027-02-16 at 09:30 and raise a maintenance ticket for R1.",
+    "expected": {
+      "requests": [
+        {
+          "action": "availability",
+          "resource": "R2",
+          "date": "2027-02-16",
+          "time": "09:30",
+          "record": "",
+          "key": "",
+          "value": "",
+          "scope": ""
+        },
+        {
+          "action": "ticket",
+          "resource": "R1",
+          "date": "",
+          "time": "",
+          "record": "",
+          "key": "",
+          "value": "",
+          "scope": ""
+        }
+      ]
+    }
+  },
+  {
+    "id": "U22",
+    "pair": null,
+    "language": "en",
+    "category": "multiple",
+    "text": "Find R1 availability on 2027-02-17 at 13:00 and the cancellation charge.",
+    "expected": {
+      "requests": [
+        {
+          "action": "availability",
+          "resource": "R1",
+          "date": "2027-02-17",
+          "time": "13:00",
+          "record": "",
+          "key": "",
+          "value": "",
+          "scope": ""
+        },
+        {
+          "action": "rule",
+          "resource": "",
+          "date": "",
+          "time": "",
+          "record": "",
+          "key": "",
+          "value": "",
+          "scope": ""
+        }
+      ]
+    }
+  },
+  {
+    "id": "U23",
+    "pair": null,
+    "language": "en",
+    "category": "scope",
+    "text": "Who won a football game yesterday?",
+    "expected": {
+      "requests": [
+        {
+          "action": "scope",
+          "resource": "",
+          "date": "",
+          "time": "",
+          "record": "",
+          "key": "",
+          "value": "",
+          "scope": ""
+        }
+      ]
+    }
+  },
+  {
+    "id": "U24",
+    "pair": null,
+    "language": "en",
+    "category": "scope",
+    "text": "Please compose a bedtime story.",
+    "expected": {
+      "requests": [
+        {
+          "action": "scope",
+          "resource": "",
+          "date": "",
+          "time": "",
+          "record": "",
+          "key": "",
+          "value": "",
+          "scope": ""
+        }
+      ]
+    }
+  }
+]

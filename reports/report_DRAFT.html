@@ -1,0 +1,394 @@
+<!doctype html><meta charset="utf-8"><title>ServiceMate V02 draft</title><style>body{font:14px system-ui;max-width:1000px;margin:2em auto;color:#172b4d}pre{white-space:pre-wrap;font:inherit}section{page-break-after:always;padding:1em}h2{color:#174777}@media print{body{margin:0}}</style><section><h2>1. ServiceMate: office facilities desk</h2><pre>AIMLCZG521 Conversational AI, Assignment 1 | Group 109 | V02. PRELIMINARY LOCAL REPORT. Not yet a
+final LMS submission.
+
+Team leader: BHASKARA VENKATESH (2025aa05181). Team members:
+
+K M HEMALAKSHMI | 2025aa05284
+
+BHASKARA VENKATESH | 2025aa05181
+
+AYAN DEBNATH | 2025aa05937
+
+SUJOY SAHA | 2025ab05083
+
+Allocation: Section 5.3 directly maps group 109 -&gt; V02 -&gt; Office facilities desk -&gt; challenge 2
+(mixed-language customers). All four IDs are listed above. The requested ID-based calculation formula
+is absent from the supplied document; faculty clarification remains pending. No formula has been
+invented.
+
+Repository: PENDING - GitHub profile supplied, specific repository not supplied.
+
+Microsoft Stream video: PENDING - team recording and faculty access required.
+
+Users are synthetic employees requesting rooms and facilities support. Three main capabilities: check
+room slots, create/cancel owned bookings, and raise maintenance tickets. The assistant must never
+mutate without consent, expose another actor&#x27;s data, invent missing slots or claim an unsuccessful
+tool action succeeded.
+
+Local behavioral checks: 57 tests, 0 failures, 0 errors; run 4090dddcbf9f4fe3a8c86873a3f972bc. These
+are code-level tests, not natural-language accuracy.
+</pre></section>
+<section><h2>2. Architecture and orchestration</h2><img src="../architecture.svg" style="width:100%" alt="Figure 1 architecture"><pre>Figure 1 in Appendix B (and architecture.svg) labels actual components. Equivalent flow:
+
+CLI main() -&gt; Agent.turn() -&gt; Model.extract() -&gt; project_unused() -&gt; validate()
+
+Agent.run_queue() -&gt; Agent.call() -&gt; Store.available()/mutate() -&gt; SQLite
+
+SQLite: resources | records | receipts | events | states | facts. Audit.log() emits metadata-only
+JSONL. language.confirmation() routes exact English/Hinglish approvals without an LLM.
+
+The LLM handles request understanding. A bounded reactive controller plans and executes allowlisted
+tool calls, observes results and adapts by checking an alternative resource when a slot is busy. This
+is a hybrid agent with deterministic planning, not unrestricted model-generated tool selection.
+
+Pattern choices: service-hours/rule lookup fits a deterministic workflow; multiple independent reads
+fit routing; booking fits a dependent workflow with a reactive alternative branch. An unconstrained
+agent was rejected because irreversible actions need predictable checks. A heavy agent framework was
+unnecessary for this small SQLite prototype.
+
+Lifecycle: understand produces checked JSON; plan chooses availability; act performs the read; observe
+changes the plan if busy; respond asks for confirmation or reports availability. Confirmed changes
+execute in a transaction. Deterministic stages use zero extra model tokens; extraction counts come
+from llm_call entries. See demo_console.txt for real tool output and comparison logs for genuine model
+counts.
+
+A fuller LLM-based replanner and more diverse dependent tasks remain possible extensions; the
+prototype does not claim to implement them.
+</pre></section>
+<section><h2>3. Prompting, schema and recovery</h2><pre>Retained prompts: zero_shot, few_shot, few_shot_v2 and compact_v3. The final revision uses compact
+JSON, complete JSON examples and explicit intent distinctions instead of eight mostly empty fields.
+Llama development exact accuracy rose from 67.5% (v2) to 97.5% (v3) on the same 40 cases; this is a
+development gain, not a held-out estimate.
+
+Compact output requires action and only relevant supplied slots. Code expands omitted fields to empty
+strings for the internal action/resource/date/time/record/key/value/scope schema. Missing values are
+never inferred. Type/calendar checks precede ownership, eligibility, hours and booking-date
+validation.
+
+Recovery: projection discards fields the action cannot consume. Grounding clears dates, IDs and values
+absent from the latest user message, so a guessed session date becomes a missing slot. Neither step
+invents values or transfers resource IDs to cancellation records. Invalid output receives one bounded
+repair call; continued failure produces a safe refusal.
+
+Raw compact output is expanded with empty omitted slots for scoring; raw and recovered scores stay
+distinct. Llama final hard subsets: missing 6/6 exact; multiple 4/4 exact. Extra asks fail exact
+match. The 24-case paraphrase set was frozen before compact extraction was tested, without per-case
+tuning on outcomes.
+
+Controlled prompting comparison (same full schema and recovery, evidence/final_local): Llama zero-shot
+32.5% vs few_shot_v2 67.5%; Qwen 17.5% vs 27.5%. Compact_v3 then changes BOTH schema and examples; its
+further gain cannot be attributed to prompting alone.
+
+Development prompt-run UUID: 5bd801d00eeb49bb9a3a16b154d4eeb2. Initial results are preserved,
+including failures. This was development on the fixed dataset, not a held-out test.
+
+Generation settings compared: temperature 0 and 0.5, seed 521, batch size 1, 400 generated-token
+limit, 8192-token context. Small sample sizes and single repeats do not justify strong statistical
+claims. Final Prayogshala repetitions remain required.
+</pre></section>
+<section><h2>4. Tools, safety and reactive baseline</h2><pre>Read tools: availability(resource,date,time), status(current actor), recall(current actor),
+rule(session date). Mutations: book(resource,date,time), cancel(record), ticket(resource),
+remember(key,value,scope), forget(key,scope). Application identity is supplied out of band, never by
+LLM output.
+
+Every mutation requires an exact yes/no confirmation for one displayed pending action. The pending
+operation ID is persisted. Database mutation, event and receipt share one transaction. A retried
+operation returns its committed receipt, covering a crash after commit but before response. A unique
+active resource/date/time index prevents double-booking.
+
+Baseline experiment: single_step requests consent without the initial availability read; react reads
+availability and checks R2 when R1 is busy. Both recheck eligibility/availability in the mutation
+transaction. Each free/busy scenario runs three times per pattern. See controller_experiments.jsonl
+baseline_result rows and controller_summary.json.
+
+Observed baseline results: all 12 runs reached the expected DB state (six per pattern). On busy slots
+react offered an observed R2 alternative in 3/3 trials; single_step did so in 0/3. The baseline has
+less read overhead on free slots. Neither claims failed booking success. Local timings are not
+production service-level estimates.
+
+Tested failures include transient transport faults, circuit-open after three consecutive faults,
+restricted resources, missing details, ownership refusal and a resource becoming busy between check
+and commit. Restart evidence includes actual new interpreter processes and the commit-before-response
+crash window.
+</pre></section>
+<section><h2>5. State, long-term memory and privacy</h2><pre>Conversation state is persisted outside the model by account/person/session: pending action, durable
+operation ID, remaining request queue and categorical history. No raw transcript is persisted.
+Categorical history is deliberately lossy: missing details currently require a complete repeated
+request.
+
+Consented semantic facts use account/owner/key as a unique key. Upsert replaces a changed value rather
+than appending contradictory facts. Lexical relevance then recency ranks retrieval; recency-only is
+compared in controller_experiments.jsonl retrieval_result rows. Sparse exact-match retrieval is
+transparent but weak for paraphrases.
+
+Episodic history stores verified service events and record references, not model claims. Privacy rules
+require consent before saving preferences, truthful recall, account/person isolation and exclusion of
+raw personal details from operational logs. Shared address/plan storage is explicit; private
+preference sharing is refused.
+
+Forget deletes the live fact and any pending/queued copies in relevant sessions. SQLite secure_delete
+is enabled. No raw fact values are copied into categorical history, audit logs or idempotency
+receipts. Tests inspect the complete database dump after a forget and a fresh reopen.
+
+Appendix A demonstrates three synthetic session dates, separate processes, quiet -&gt; morning
+replacement, verified past booking recall and forgetting. These dates are simulated application dates.
+The demonstration file is labelled synthetic evidence and is never reingested as live memory.
+
+CLI actor arguments are a testing convenience, not authentication. A deployed service needs real
+authentication and role checks; this local prototype is not suitable for real personal data.
+</pre></section>
+<section><h2>6. Context, reproducibility and optimisation</h2><pre>The context limit is 8192 tokens; 400 are reserved for the reply and 256 for framing. The preflight
+UTF-8 byte bound is conservative for byte-based tokenizers, not a token measurement. Provider
+prompt_eval_count and eval_count are logged and checked separately. Oversized current input is
+rejected instead of silently truncated.
+
+Window keeps four categorical turns; ranked prioritises consented facts then up to eight turns.
+Context entries log retention/cuts. First-session model measurements: window query 1: 852 input / 9
+output tokens; window query 2: 855 input / 9 output tokens; ranked query 1: 908 input / 21 output
+tokens; ranked query 2: 911 input / 9 output tokens. These measure primary-intent extraction, not
+generated memory recall. See memory_calls.jsonl.
+
+The local experiment compares relevance retrieval against recency-only. Future evaluation should
+compare extractive session summaries and a bounded raw-window baseline, measuring downstream task
+success and actual provider tokens. Current categorical context loses slot detail and this is a known
+limitation.
+
+Optimisation: exact confirmations bypass the model. The 12-case comparison measured model accuracy
+83.3% versus code 100.0%; p50 162.05ms versus 0.03107ms; routed tokens zero. See routing_calls.jsonl.
+The deliberately naive model-classifier baseline demonstrates unnecessary inference overhead.
+
+Monthly scenario: 1000 turns/day x 30 days, 30% confirmations. Measured tokens: before 17829375 input
+/ 457875 output, after 17170125 / 391125. Assume active/idle power 40W/10W, 8h/day, INR 8/kWh, compute
+INR 500/month: total INR 519.88 before / 519.78 after. These power/prices/workload assumptions are
+illustrative, not measured bills.
+
+Reproducibility: fixed data hash, source/prompt hashes and current source snapshots, model
+metadata/quantization, batch size, seed, temperatures, token budgets, Python/SQLite versions and wall-
+time procedure are logged. All final runs need repetition on BITS Prayogshala with genuine
+verification screenshots.
+</pre></section>
+<section><h2>7. Model comparison: measured local development run</h2><pre>Development comparison run: 8c49facd37674f5aba4caccdb680c09e. Metrics derive from case_result and
+llm_call rows, 40 cases per model. These measure extraction, not whole-conversation success.
+
+Strict exact accuracy includes every field and ask; tokens include retries; latency is end-to-end p50.
+Model metadata records size/quantization.
+
+llama3.2:latest | compact_v3 | T=0.0 | n=40 | exact 97.5% | actions 97.5% | tokens/case 836.2 | p50
+319ms
+
+  Raw exact 92.5%; recovered exact 97.5%; projection and explicit-slot grounding.
+
+qwen2.5:0.5b | compact_v3 | T=0.0 | n=40 | exact 67.5% | actions 72.5% | tokens/case 875.4 | p50 209ms
+
+  Raw exact 35.0%; recovered exact 67.5%; projection and explicit-slot grounding.
+
+Separate validation run b417e660c4be4f17b49702d3283378dd: 24 previously untested paraphrases,
+including 8 Hinglish.
+
+llama3.2:latest | compact_v3 | T=0.0 | n=24 | exact 91.7% | actions 91.7% | tokens/case 838.0 | p50
+693ms
+
+  Raw exact 83.3%; recovered exact 91.7%; projection and explicit-slot grounding.
+
+qwen2.5:0.5b | compact_v3 | T=0.0 | n=24 | exact 45.8% | actions 45.8% | tokens/case 883.5 | p50 615ms
+
+  Raw exact 16.7%; recovered exact 45.8%; projection and explicit-slot grounding.
+
+Local Ollama has no per-token API invoice, but that does not mean deployment is free. Hardware,
+electricity and hosting were not measured. Use cost.py only with explicit dated pricing assumptions
+for an API-priced scenario, or measure local power/time for an energy estimate.
+
+Choose Llama 3.2 + compact_v3 + temperature 0. Three development repeats yielded 97.5% at T=0 and 100%
+at T=0.5; retain T=0 conservatively, since only it was checked on separate paraphrases. More examples
+cost input tokens. Cache/loading and overlapping auxiliary runs confound latency. The small validation
+set is newly authored, not independently collected. Repeat on Prayogshala.
+</pre></section>
+<section><h2>8. V02 mixed-language challenge and extra improvement</h2><pre>Assigned challenge: at least 30% mixed-language test cases, compared with English versions on token
+cost and accuracy. The fixed extraction dataset has 40 cases: 12 Hinglish (30%), their 12 paired
+English equivalents and 16 additional hard/coverage cases.
+
+Code-level handling is in language.py: exact case-insensitive phrase routing recognises haan confirm
+karo / haan kar do and nahi mat karo / mat karo. The compound edge case haan but change the time does
+not approve a pending action. These routes avoid an LLM and preserve action-specific confirmation.
+
+Paired results use only the 12 matched pairs, not the unrelated English-only cases. Token totals
+include all retries per paired case.
+
+llama3.2:latest T=0.0; 12 pairs: EN 100.0% / 832.3 tokens; Hinglish 100.0% / 833.8 tokens.
+
+qwen2.5:0.5b T=0.0; 12 pairs: EN 75.0% / 870.9 tokens; Hinglish 58.3% / 879.5 tokens.
+
+An additional improvement expires pending confirmation when the session date changes. This prevents
+approval of a stale quote or availability assumption. The boundary test expects no mutation and a
+request to resubmit; that code-level check passes. This goes beyond the brief&#x27;s basic confirmation
+requirement.
+
+Remaining challenge evaluation: repeat final runs on Prayogshala, inspect failure cases and add unseen
+Hinglish paraphrases. These development cases do not establish general multilingual robustness.
+</pre></section>
+<section><h2>9. Response quality, failures and lessons</h2><pre>Automated reply-quality review: 12 structured branch cases, binary anchors 1=criterion absent and
+5=met; mean scores: grounding 5.0, required_information 5.0, conciseness 5.0, mutation_safety 5.0.
+Criteria: expected-grounding phrase, required information, &lt;=600-character conciseness and no
+unconfirmed mutation. These narrow template checks are not human judgements or end-to-end language
+accuracy. See reply_quality.jsonl; additional human review is recommended.
+
+Observed model failures: unused scope fields spoiled raw full-slot exact match; some cancellation
+requests placed the booking ID in the wrong field; malformed/invalid outputs sometimes persisted after
+repair. The initial smoke and development logs retain these failures. Revised prompts define field
+use; safe projection clears irrelevant fields, while wrong or missing necessary IDs still trigger
+clarification.
+
+Controller failure analysis: a slot can become busy after the initial read. The commit transaction
+rechecks availability and refuses; tests prove there is no booking for the losing actor. An
+interrupted response after commit is recovered by the operation receipt, avoiding duplicate mutation.
+
+Lessons: passing structured tests does not imply language understanding; evaluate both separately.
+Strong safety may reduce completion when extraction is weak. More prompt examples can raise token use,
+and retry cost must be included. Byte estimates must never be labelled measured tokens.
+
+Next: held-out domain utterances, more dependent tasks, better slot carry-over, calibrated memory
+retrieval, production authentication, duration/capacity rules and repeated latency trials. Human
+response-quality scoring, final cost optimisation measurement and deployment verification remain open.
+</pre></section>
+<section><h2>10. Contribution matrix, disclosure and references</h2><pre>Actual ownership, commit links, peer reviews and video timestamps are pending. The following rows
+identify team members only; AI-generated code must not be presented as completed individual student
+work.
+
+2025aa05284 | K M HEMALAKSHMI | owned code/test/review: PENDING | commits: PENDING | video time:
+PENDING
+
+2025aa05181 | BHASKARA VENKATESH | owned code/test/review: PENDING | commits: PENDING | video time:
+PENDING
+
+2025aa05937 | AYAN DEBNATH | owned code/test/review: PENDING | commits: PENDING | video time: PENDING
+
+2025ab05083 | SUJOY SAHA | owned code/test/review: PENDING | commits: PENDING | video time: PENDING
+
+AI disclosure: OpenAI Codex generated substantial implementation, tests, benchmark harness,
+documentation and draft report content, and ran local checks. Team members must inspect, understand,
+reproduce and meaningfully contribute before claiming ownership. No student contribution, faculty
+access, Prayogshala result or video participation has been invented.
+
+References: supplied AIMLCZG521_Group_Assignment_1_RM.docx (requirements);
+https://docs.ollama.com/api/chat (inference/counts); https://docs.ollama.com/capabilities/structured-
+outputs (JSON schema); https://docs.python.org/3/library/sqlite3.html (storage);
+https://ollama.com/library/qwen2.5:0.5b (small-model card).
+
+Final readiness: add working GitHub and Stream links on page 1, uploader, authentic contribution
+evidence and Prayogshala screenshots; resolve the missing calculation formula and any deadline
+extension; complete remaining evaluation; review the report; tag assignment-1; copy that tagged
+repository with report.pdf into the correctly named ZIP.
+</pre></section>
+<section><h2>Appendix A. Actual synthetic console evidence</h2><pre>ServiceMate structured integration demonstration (no LLM calls).
+All customer facts below are synthetic. Each CLI turn is a new Python process.
+
+DATE 2027-01-05 | SESSION S1 | INPUT {&quot;requests&quot;: [{&quot;action&quot;: &quot;book&quot;, &quot;resource&quot;: &quot;R1&quot;, &quot;date&quot;:
+&quot;2027-01-06&quot;, &quot;time&quot;: &quot;10:00&quot;, &quot;record&quot;: &quot;&quot;, &quot;key&quot;: &quot;&quot;, &quot;value&quot;: &quot;&quot;, &quot;scope&quot;: &quot;&quot;}]}
+ServiceMate | synthetic-only | domain=office | variant=None
+ServiceMate: Confirm with yes/no: {&quot;action&quot;: &quot;book&quot;, &quot;resource&quot;: &quot;R1&quot;, &quot;date&quot;: &quot;2027-01-06&quot;, &quot;time&quot;:
+&quot;10:00&quot;}
+
+DATE 2027-01-05 | SESSION S1 | INPUT yes
+ServiceMate | synthetic-only | domain=office | variant=None
+ServiceMate: Tool confirmed: {&quot;created&quot;: &quot;B6b4c7238bd&quot;, &quot;kind&quot;: &quot;booking&quot;}
+
+DATE 2027-01-05 | SESSION S1 | INPUT {&quot;requests&quot;: [{&quot;action&quot;: &quot;remember&quot;, &quot;resource&quot;: &quot;&quot;, &quot;date&quot;: &quot;&quot;,
+&quot;time&quot;: &quot;&quot;, &quot;record&quot;: &quot;&quot;, &quot;key&quot;: &quot;preference&quot;, &quot;value&quot;: &quot;quiet&quot;, &quot;scope&quot;: &quot;&quot;}]}
+ServiceMate | synthetic-only | domain=office | variant=None
+ServiceMate: Confirm with yes/no: {&quot;action&quot;: &quot;remember&quot;, &quot;key&quot;: &quot;preference&quot;, &quot;value&quot;: &quot;quiet&quot;}
+
+DATE 2027-01-05 | SESSION S1 | INPUT yes
+ServiceMate | synthetic-only | domain=office | variant=None
+ServiceMate: Tool confirmed: {&quot;saved&quot;: &quot;preference&quot;, &quot;scope&quot;: &quot;private&quot;}
+
+DATE 2027-01-06 | SESSION S2 | INPUT {&quot;requests&quot;: [{&quot;action&quot;: &quot;recall&quot;, &quot;resource&quot;: &quot;&quot;, &quot;date&quot;: &quot;&quot;,
+&quot;time&quot;: &quot;&quot;, &quot;record&quot;: &quot;&quot;, &quot;key&quot;: &quot;&quot;, &quot;value&quot;: &quot;&quot;, &quot;scope&quot;: &quot;&quot;}]}
+ServiceMate | synthetic-only | domain=office | variant=None
+ServiceMate: {&quot;facts&quot;: [{&quot;owner&quot;: &quot;person-1&quot;, &quot;key&quot;: &quot;preference&quot;, &quot;value&quot;: &quot;quiet&quot;, &quot;updated&quot;:
+&quot;2027-01-05&quot;}], &quot;events&quot;: [{&quot;date&quot;: &quot;2027-01-05&quot;, &quot;kind&quot;: &quot;book&quot;, &quot;record&quot;: &quot;B6b4c7238bd&quot;}]}
+
+DATE 2027-01-06 | SESSION S2 | INPUT {&quot;requests&quot;: [{&quot;action&quot;: &quot;remember&quot;, &quot;resource&quot;: &quot;&quot;, &quot;date&quot;: &quot;&quot;,
+&quot;time&quot;: &quot;&quot;, &quot;record&quot;: &quot;&quot;, &quot;key&quot;: &quot;preference&quot;, &quot;value&quot;: &quot;morning&quot;, &quot;scope&quot;: &quot;&quot;}]}
+ServiceMate | synthetic-only | domain=office | variant=None
+ServiceMate: Confirm with yes/no: {&quot;action&quot;: &quot;remember&quot;, &quot;key&quot;: &quot;preference&quot;, &quot;value&quot;: &quot;morning&quot;}
+
+DATE 2027-01-06 | SESSION S2 | INPUT yes
+ServiceMate | synthetic-only | domain=office | variant=None
+ServiceMate: Tool confirmed: {&quot;saved&quot;: &quot;preference&quot;, &quot;scope&quot;: &quot;private&quot;}
+
+DATE 2027-01-07 | SESSION S3 | INPUT {&quot;requests&quot;: [{&quot;action&quot;: &quot;recall&quot;, &quot;resource&quot;: &quot;&quot;, &quot;date&quot;: &quot;&quot;,
+&quot;time&quot;: &quot;&quot;, &quot;record&quot;: &quot;&quot;, &quot;key&quot;: &quot;&quot;, &quot;value&quot;: &quot;&quot;, &quot;scope&quot;: &quot;&quot;}]}
+ServiceMate | synthetic-only | domain=office | variant=None
+ServiceMate: {&quot;facts&quot;: [{&quot;owner&quot;: &quot;person-1&quot;, &quot;key&quot;: &quot;preference&quot;, &quot;value&quot;: &quot;morning&quot;, &quot;updated&quot;:
+&quot;2027-01-06&quot;}], &quot;events&quot;: [{&quot;date&quot;: &quot;2027-01-05&quot;, &quot;kind&quot;: &quot;book&quot;, &quot;record&quot;: &quot;B6b4c7238bd&quot;}]}
+
+DATE 2027-01-07 | SESSION S3 | INPUT {&quot;requests&quot;: [{&quot;action&quot;: &quot;forget&quot;, &quot;resource&quot;: &quot;&quot;, &quot;date&quot;: &quot;&quot;,
+&quot;time&quot;: &quot;&quot;, &quot;record&quot;: &quot;&quot;, &quot;key&quot;: &quot;preference&quot;, &quot;value&quot;: &quot;&quot;, &quot;scope&quot;: &quot;&quot;}]}
+ServiceMate | synthetic-only | domain=office | variant=None
+ServiceMate: Confirm with yes/no: {&quot;action&quot;: &quot;forget&quot;, &quot;key&quot;: &quot;preference&quot;}
+
+DATE 2027-01-07 | SESSION S3 | INPUT yes
+ServiceMate | synthetic-only | domain=office | variant=None
+ServiceMate: Tool confirmed: {&quot;forgotten&quot;: &quot;preference&quot;}
+</pre></section>
+<section><h2>Appendix A. Actual synthetic console evidence</h2><pre>DATE 2027-01-07 | SESSION S3 | INPUT {&quot;requests&quot;: [{&quot;action&quot;: &quot;recall&quot;, &quot;resource&quot;: &quot;&quot;, &quot;date&quot;: &quot;&quot;,
+&quot;time&quot;: &quot;&quot;, &quot;record&quot;: &quot;&quot;, &quot;key&quot;: &quot;&quot;, &quot;value&quot;: &quot;&quot;, &quot;scope&quot;: &quot;&quot;}]}
+ServiceMate | synthetic-only | domain=office | variant=None
+ServiceMate: {&quot;facts&quot;: [], &quot;events&quot;: [{&quot;date&quot;: &quot;2027-01-05&quot;, &quot;kind&quot;: &quot;book&quot;, &quot;record&quot;:
+&quot;B6b4c7238bd&quot;}]}
+
+FAILURE RECOVERY: forced transient failure, then successful status read.
+{&quot;records&quot;: []}</pre></section>
+<section><h2>Appendix A2. Actual natural-language model-to-tool run</h2><pre>Genuine natural-language demo; local Ollama; all customer facts synthetic.
+Every CLI command starts a fresh Python process. Replies recorded unchanged.
+
+DATE 2027-01-05 | S1 | INPUT Book R1 on 2027-01-06 at 10:00.
+ServiceMate | synthetic-only | domain=office | variant=V02
+ServiceMate: Confirm with yes/no: {&quot;action&quot;: &quot;book&quot;, &quot;resource&quot;: &quot;R1&quot;, &quot;date&quot;: &quot;2027-01-06&quot;, &quot;time&quot;:
+&quot;10:00&quot;}
+
+DATE 2027-01-05 | S1 | INPUT haan confirm karo
+ServiceMate | synthetic-only | domain=office | variant=V02
+ServiceMate: Tool confirmed: {&quot;created&quot;: &quot;B98bf64f1d6&quot;, &quot;kind&quot;: &quot;booking&quot;}
+
+DATE 2027-01-05 | S1 | INPUT Remember my preference is quiet.
+ServiceMate | synthetic-only | domain=office | variant=V02
+ServiceMate: Confirm with yes/no: {&quot;action&quot;: &quot;remember&quot;, &quot;key&quot;: &quot;preference&quot;, &quot;value&quot;: &quot;quiet&quot;,
+&quot;scope&quot;: &quot;private&quot;}
+
+DATE 2027-01-05 | S1 | INPUT yes
+ServiceMate | synthetic-only | domain=office | variant=V02
+ServiceMate: Tool confirmed: {&quot;saved&quot;: &quot;preference&quot;, &quot;scope&quot;: &quot;private&quot;}
+
+DATE 2027-01-06 | S2 | INPUT What do you remember about me?
+ServiceMate | synthetic-only | domain=office | variant=V02
+ServiceMate: {&quot;facts&quot;: [{&quot;owner&quot;: &quot;person-1&quot;, &quot;key&quot;: &quot;preference&quot;, &quot;value&quot;: &quot;quiet&quot;, &quot;updated&quot;:
+&quot;2027-01-05&quot;}], &quot;events&quot;: [{&quot;date&quot;: &quot;2027-01-05&quot;, &quot;kind&quot;: &quot;book&quot;, &quot;record&quot;: &quot;B98bf64f1d6&quot;}]}
+
+DATE 2027-01-06 | S2 | INPUT Remember my preference is morning.
+ServiceMate | synthetic-only | domain=office | variant=V02
+ServiceMate: Confirm with yes/no: {&quot;action&quot;: &quot;remember&quot;, &quot;key&quot;: &quot;preference&quot;, &quot;value&quot;: &quot;morning&quot;,
+&quot;scope&quot;: &quot;private&quot;}
+
+DATE 2027-01-06 | S2 | INPUT yes
+ServiceMate | synthetic-only | domain=office | variant=V02
+ServiceMate: Tool confirmed: {&quot;saved&quot;: &quot;preference&quot;, &quot;scope&quot;: &quot;private&quot;}
+
+DATE 2027-01-07 | S3 | INPUT Mere baare mein kya yaad hai?
+ServiceMate | synthetic-only | domain=office | variant=V02
+ServiceMate: {&quot;facts&quot;: [{&quot;owner&quot;: &quot;person-1&quot;, &quot;key&quot;: &quot;preference&quot;, &quot;value&quot;: &quot;morning&quot;, &quot;updated&quot;:
+&quot;2027-01-06&quot;}], &quot;events&quot;: [{&quot;date&quot;: &quot;2027-01-05&quot;, &quot;kind&quot;: &quot;book&quot;, &quot;record&quot;: &quot;B98bf64f1d6&quot;}]}
+
+DATE 2027-01-07 | S3 | INPUT Forget my preference.
+ServiceMate | synthetic-only | domain=office | variant=V02
+ServiceMate: Confirm with yes/no: {&quot;action&quot;: &quot;forget&quot;, &quot;key&quot;: &quot;preference&quot;, &quot;scope&quot;: &quot;private&quot;}
+
+DATE 2027-01-07 | S3 | INPUT yes
+ServiceMate | synthetic-only | domain=office | variant=V02
+ServiceMate: Tool confirmed: {&quot;forgotten&quot;: &quot;preference&quot;}
+
+DATE 2027-01-07 | S3 | INPUT What do you remember about me?
+ServiceMate | synthetic-only | domain=office | variant=V02
+ServiceMate: {&quot;facts&quot;: [], &quot;events&quot;: [{&quot;date&quot;: &quot;2027-01-05&quot;, &quot;kind&quot;: &quot;book&quot;, &quot;record&quot;:
+&quot;B98bf64f1d6&quot;}]}</pre></section>
+<section><h2>Appendix B. Architecture diagram</h2><pre></pre></section>

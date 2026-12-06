@@ -1,0 +1,637 @@
+%PDF-1.4
+%‚„œ”
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [5 0 R 7 0 R 9 0 R 11 0 R 13 0 R 15 0 R 17 0 R 19 0 R 21 0 R 23 0 R 25 0 R 27 0 R 29 0 R 31 0 R] /Count 14 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+4 0 obj
+<< /Length 2434 >>
+stream
+BT /F1 9 Tf 42 806 Td (ServiceMate | Group 109 | V02 | DRAFT - pending team verification) Tj ET
+BT /F1 14 Tf 42 780 Td (1. ServiceMate: office facilities desk) Tj ET
+BT /F1 10 Tf 42 754 Td (AIMLCZG521 Conversational AI, Assignment 1 | Group 109 | V02. PRELIMINARY LOCAL REPORT. Not yet a) Tj ET
+BT /F1 10 Tf 42 741 Td (final LMS submission.) Tj ET
+BT /F1 10 Tf 42 728 Td () Tj ET
+BT /F1 10 Tf 42 715 Td (Team leader: BHASKARA VENKATESH \(2025aa05181\). Team members:) Tj ET
+BT /F1 10 Tf 42 702 Td () Tj ET
+BT /F1 10 Tf 42 689 Td (K M HEMALAKSHMI | 2025aa05284) Tj ET
+BT /F1 10 Tf 42 676 Td () Tj ET
+BT /F1 10 Tf 42 663 Td (BHASKARA VENKATESH | 2025aa05181) Tj ET
+BT /F1 10 Tf 42 650 Td () Tj ET
+BT /F1 10 Tf 42 637 Td (AYAN DEBNATH | 2025aa05937) Tj ET
+BT /F1 10 Tf 42 624 Td () Tj ET
+BT /F1 10 Tf 42 611 Td (SUJOY SAHA | 2025ab05083) Tj ET
+BT /F1 10 Tf 42 598 Td () Tj ET
+BT /F1 10 Tf 42 585 Td (Allocation: Section 5.3 directly maps group 109 -> V02 -> Office facilities desk -> challenge 2) Tj ET
+BT /F1 10 Tf 42 572 Td (\(mixed-language customers\). All four IDs are listed above. The requested ID-based calculation formula) Tj ET
+BT /F1 10 Tf 42 559 Td (is absent from the supplied document; faculty clarification remains pending. No formula has been) Tj ET
+BT /F1 10 Tf 42 546 Td (invented.) Tj ET
+BT /F1 10 Tf 42 533 Td () Tj ET
+BT /F1 10 Tf 42 520 Td (Repository: PENDING - GitHub profile supplied, specific repository not supplied.) Tj ET
+BT /F1 10 Tf 42 507 Td () Tj ET
+BT /F1 10 Tf 42 494 Td (Microsoft Stream video: PENDING - team recording and faculty access required.) Tj ET
+BT /F1 10 Tf 42 481 Td () Tj ET
+BT /F1 10 Tf 42 468 Td (Users are synthetic employees requesting rooms and facilities support. Three main capabilities: check) Tj ET
+BT /F1 10 Tf 42 455 Td (room slots, create/cancel owned bookings, and raise maintenance tickets. The assistant must never) Tj ET
+BT /F1 10 Tf 42 442 Td (mutate without consent, expose another actor's data, invent missing slots or claim an unsuccessful) Tj ET
+BT /F1 10 Tf 42 429 Td (tool action succeeded.) Tj ET
+BT /F1 10 Tf 42 416 Td () Tj ET
+BT /F1 10 Tf 42 403 Td (Local behavioral checks: 57 tests, 0 failures, 0 errors; run 4090dddcbf9f4fe3a8c86873a3f972bc. These) Tj ET
+BT /F1 10 Tf 42 390 Td (are code-level tests, not natural-language accuracy.) Tj ET
+BT /F1 10 Tf 42 377 Td () Tj ET
+BT /F1 9 Tf 42 27 Td (Page 1 of 14 | Main report: pages 1-10; appendices follow.) Tj ET
+endstream
+endobj
+5 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R >> >> /Contents 4 0 R >>
+endobj
+6 0 obj
+<< /Length 2740 >>
+stream
+BT /F1 9 Tf 42 806 Td (ServiceMate | Group 109 | V02 | DRAFT - pending team verification) Tj ET
+BT /F1 14 Tf 42 780 Td (2. Architecture and orchestration) Tj ET
+BT /F1 10 Tf 42 754 Td (Figure 1 in Appendix B \(and architecture.svg\) labels actual components. Equivalent flow:) Tj ET
+BT /F1 10 Tf 42 741 Td () Tj ET
+BT /F1 10 Tf 42 728 Td (CLI main\(\) -> Agent.turn\(\) -> Model.extract\(\) -> project_unused\(\) -> validate\(\)) Tj ET
+BT /F1 10 Tf 42 715 Td () Tj ET
+BT /F1 10 Tf 42 702 Td (Agent.run_queue\(\) -> Agent.call\(\) -> Store.available\(\)/mutate\(\) -> SQLite) Tj ET
+BT /F1 10 Tf 42 689 Td () Tj ET
+BT /F1 10 Tf 42 676 Td (SQLite: resources | records | receipts | events | states | facts. Audit.log\(\) emits metadata-only) Tj ET
+BT /F1 10 Tf 42 663 Td (JSONL. language.confirmation\(\) routes exact English/Hinglish approvals without an LLM.) Tj ET
+BT /F1 10 Tf 42 650 Td () Tj ET
+BT /F1 10 Tf 42 637 Td (The LLM handles request understanding. A bounded reactive controller plans and executes allowlisted) Tj ET
+BT /F1 10 Tf 42 624 Td (tool calls, observes results and adapts by checking an alternative resource when a slot is busy. This) Tj ET
+BT /F1 10 Tf 42 611 Td (is a hybrid agent with deterministic planning, not unrestricted model-generated tool selection.) Tj ET
+BT /F1 10 Tf 42 598 Td () Tj ET
+BT /F1 10 Tf 42 585 Td (Pattern choices: service-hours/rule lookup fits a deterministic workflow; multiple independent reads) Tj ET
+BT /F1 10 Tf 42 572 Td (fit routing; booking fits a dependent workflow with a reactive alternative branch. An unconstrained) Tj ET
+BT /F1 10 Tf 42 559 Td (agent was rejected because irreversible actions need predictable checks. A heavy agent framework was) Tj ET
+BT /F1 10 Tf 42 546 Td (unnecessary for this small SQLite prototype.) Tj ET
+BT /F1 10 Tf 42 533 Td () Tj ET
+BT /F1 10 Tf 42 520 Td (Lifecycle: understand produces checked JSON; plan chooses availability; act performs the read; observe) Tj ET
+BT /F1 10 Tf 42 507 Td (changes the plan if busy; respond asks for confirmation or reports availability. Confirmed changes) Tj ET
+BT /F1 10 Tf 42 494 Td (execute in a transaction. Deterministic stages use zero extra model tokens; extraction counts come) Tj ET
+BT /F1 10 Tf 42 481 Td (from llm_call entries. See demo_console.txt for real tool output and comparison logs for genuine model) Tj ET
+BT /F1 10 Tf 42 468 Td (counts.) Tj ET
+BT /F1 10 Tf 42 455 Td () Tj ET
+BT /F1 10 Tf 42 442 Td (A fuller LLM-based replanner and more diverse dependent tasks remain possible extensions; the) Tj ET
+BT /F1 10 Tf 42 429 Td (prototype does not claim to implement them.) Tj ET
+BT /F1 10 Tf 42 416 Td () Tj ET
+BT /F1 9 Tf 42 27 Td (Page 2 of 14 | Main report: pages 1-10; appendices follow.) Tj ET
+endstream
+endobj
+7 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R >> >> /Contents 6 0 R >>
+endobj
+8 0 obj
+<< /Length 3237 >>
+stream
+BT /F1 9 Tf 42 806 Td (ServiceMate | Group 109 | V02 | DRAFT - pending team verification) Tj ET
+BT /F1 14 Tf 42 780 Td (3. Prompting, schema and recovery) Tj ET
+BT /F1 10 Tf 42 754 Td (Retained prompts: zero_shot, few_shot, few_shot_v2 and compact_v3. The final revision uses compact) Tj ET
+BT /F1 10 Tf 42 741 Td (JSON, complete JSON examples and explicit intent distinctions instead of eight mostly empty fields.) Tj ET
+BT /F1 10 Tf 42 728 Td (Llama development exact accuracy rose from 67.5% \(v2\) to 97.5% \(v3\) on the same 40 cases; this is a) Tj ET
+BT /F1 10 Tf 42 715 Td (development gain, not a held-out estimate.) Tj ET
+BT /F1 10 Tf 42 702 Td () Tj ET
+BT /F1 10 Tf 42 689 Td (Compact output requires action and only relevant supplied slots. Code expands omitted fields to empty) Tj ET
+BT /F1 10 Tf 42 676 Td (strings for the internal action/resource/date/time/record/key/value/scope schema. Missing values are) Tj ET
+BT /F1 10 Tf 42 663 Td (never inferred. Type/calendar checks precede ownership, eligibility, hours and booking-date) Tj ET
+BT /F1 10 Tf 42 650 Td (validation.) Tj ET
+BT /F1 10 Tf 42 637 Td () Tj ET
+BT /F1 10 Tf 42 624 Td (Recovery: projection discards fields the action cannot consume. Grounding clears dates, IDs and values) Tj ET
+BT /F1 10 Tf 42 611 Td (absent from the latest user message, so a guessed session date becomes a missing slot. Neither step) Tj ET
+BT /F1 10 Tf 42 598 Td (invents values or transfers resource IDs to cancellation records. Invalid output receives one bounded) Tj ET
+BT /F1 10 Tf 42 585 Td (repair call; continued failure produces a safe refusal.) Tj ET
+BT /F1 10 Tf 42 572 Td () Tj ET
+BT /F1 10 Tf 42 559 Td (Raw compact output is expanded with empty omitted slots for scoring; raw and recovered scores stay) Tj ET
+BT /F1 10 Tf 42 546 Td (distinct. Llama final hard subsets: missing 6/6 exact; multiple 4/4 exact. Extra asks fail exact) Tj ET
+BT /F1 10 Tf 42 533 Td (match. The 24-case paraphrase set was frozen before compact extraction was tested, without per-case) Tj ET
+BT /F1 10 Tf 42 520 Td (tuning on outcomes.) Tj ET
+BT /F1 10 Tf 42 507 Td () Tj ET
+BT /F1 10 Tf 42 494 Td (Controlled prompting comparison \(same full schema and recovery, evidence/final_local\): Llama zero-shot) Tj ET
+BT /F1 10 Tf 42 481 Td (32.5% vs few_shot_v2 67.5%; Qwen 17.5% vs 27.5%. Compact_v3 then changes BOTH schema and examples; its) Tj ET
+BT /F1 10 Tf 42 468 Td (further gain cannot be attributed to prompting alone.) Tj ET
+BT /F1 10 Tf 42 455 Td () Tj ET
+BT /F1 10 Tf 42 442 Td (Development prompt-run UUID: 5bd801d00eeb49bb9a3a16b154d4eeb2. Initial results are preserved,) Tj ET
+BT /F1 10 Tf 42 429 Td (including failures. This was development on the fixed dataset, not a held-out test.) Tj ET
+BT /F1 10 Tf 42 416 Td () Tj ET
+BT /F1 10 Tf 42 403 Td (Generation settings compared: temperature 0 and 0.5, seed 521, batch size 1, 400 generated-token) Tj ET
+BT /F1 10 Tf 42 390 Td (limit, 8192-token context. Small sample sizes and single repeats do not justify strong statistical) Tj ET
+BT /F1 10 Tf 42 377 Td (claims. Final Prayogshala repetitions remain required.) Tj ET
+BT /F1 10 Tf 42 364 Td () Tj ET
+BT /F1 9 Tf 42 27 Td (Page 3 of 14 | Main report: pages 1-10; appendices follow.) Tj ET
+endstream
+endobj
+9 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R >> >> /Contents 8 0 R >>
+endobj
+10 0 obj
+<< /Length 2698 >>
+stream
+BT /F1 9 Tf 42 806 Td (ServiceMate | Group 109 | V02 | DRAFT - pending team verification) Tj ET
+BT /F1 14 Tf 42 780 Td (4. Tools, safety and reactive baseline) Tj ET
+BT /F1 10 Tf 42 754 Td (Read tools: availability\(resource,date,time\), status\(current actor\), recall\(current actor\),) Tj ET
+BT /F1 10 Tf 42 741 Td (rule\(session date\). Mutations: book\(resource,date,time\), cancel\(record\), ticket\(resource\),) Tj ET
+BT /F1 10 Tf 42 728 Td (remember\(key,value,scope\), forget\(key,scope\). Application identity is supplied out of band, never by) Tj ET
+BT /F1 10 Tf 42 715 Td (LLM output.) Tj ET
+BT /F1 10 Tf 42 702 Td () Tj ET
+BT /F1 10 Tf 42 689 Td (Every mutation requires an exact yes/no confirmation for one displayed pending action. The pending) Tj ET
+BT /F1 10 Tf 42 676 Td (operation ID is persisted. Database mutation, event and receipt share one transaction. A retried) Tj ET
+BT /F1 10 Tf 42 663 Td (operation returns its committed receipt, covering a crash after commit but before response. A unique) Tj ET
+BT /F1 10 Tf 42 650 Td (active resource/date/time index prevents double-booking.) Tj ET
+BT /F1 10 Tf 42 637 Td () Tj ET
+BT /F1 10 Tf 42 624 Td (Baseline experiment: single_step requests consent without the initial availability read; react reads) Tj ET
+BT /F1 10 Tf 42 611 Td (availability and checks R2 when R1 is busy. Both recheck eligibility/availability in the mutation) Tj ET
+BT /F1 10 Tf 42 598 Td (transaction. Each free/busy scenario runs three times per pattern. See controller_experiments.jsonl) Tj ET
+BT /F1 10 Tf 42 585 Td (baseline_result rows and controller_summary.json.) Tj ET
+BT /F1 10 Tf 42 572 Td () Tj ET
+BT /F1 10 Tf 42 559 Td (Observed baseline results: all 12 runs reached the expected DB state \(six per pattern\). On busy slots) Tj ET
+BT /F1 10 Tf 42 546 Td (react offered an observed R2 alternative in 3/3 trials; single_step did so in 0/3. The baseline has) Tj ET
+BT /F1 10 Tf 42 533 Td (less read overhead on free slots. Neither claims failed booking success. Local timings are not) Tj ET
+BT /F1 10 Tf 42 520 Td (production service-level estimates.) Tj ET
+BT /F1 10 Tf 42 507 Td () Tj ET
+BT /F1 10 Tf 42 494 Td (Tested failures include transient transport faults, circuit-open after three consecutive faults,) Tj ET
+BT /F1 10 Tf 42 481 Td (restricted resources, missing details, ownership refusal and a resource becoming busy between check) Tj ET
+BT /F1 10 Tf 42 468 Td (and commit. Restart evidence includes actual new interpreter processes and the commit-before-response) Tj ET
+BT /F1 10 Tf 42 455 Td (crash window.) Tj ET
+BT /F1 10 Tf 42 442 Td () Tj ET
+BT /F1 9 Tf 42 27 Td (Page 4 of 14 | Main report: pages 1-10; appendices follow.) Tj ET
+endstream
+endobj
+11 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R >> >> /Contents 10 0 R >>
+endobj
+12 0 obj
+<< /Length 2794 >>
+stream
+BT /F1 9 Tf 42 806 Td (ServiceMate | Group 109 | V02 | DRAFT - pending team verification) Tj ET
+BT /F1 14 Tf 42 780 Td (5. State, long-term memory and privacy) Tj ET
+BT /F1 10 Tf 42 754 Td (Conversation state is persisted outside the model by account/person/session: pending action, durable) Tj ET
+BT /F1 10 Tf 42 741 Td (operation ID, remaining request queue and categorical history. No raw transcript is persisted.) Tj ET
+BT /F1 10 Tf 42 728 Td (Categorical history is deliberately lossy: missing details currently require a complete repeated) Tj ET
+BT /F1 10 Tf 42 715 Td (request.) Tj ET
+BT /F1 10 Tf 42 702 Td () Tj ET
+BT /F1 10 Tf 42 689 Td (Consented semantic facts use account/owner/key as a unique key. Upsert replaces a changed value rather) Tj ET
+BT /F1 10 Tf 42 676 Td (than appending contradictory facts. Lexical relevance then recency ranks retrieval; recency-only is) Tj ET
+BT /F1 10 Tf 42 663 Td (compared in controller_experiments.jsonl retrieval_result rows. Sparse exact-match retrieval is) Tj ET
+BT /F1 10 Tf 42 650 Td (transparent but weak for paraphrases.) Tj ET
+BT /F1 10 Tf 42 637 Td () Tj ET
+BT /F1 10 Tf 42 624 Td (Episodic history stores verified service events and record references, not model claims. Privacy rules) Tj ET
+BT /F1 10 Tf 42 611 Td (require consent before saving preferences, truthful recall, account/person isolation and exclusion of) Tj ET
+BT /F1 10 Tf 42 598 Td (raw personal details from operational logs. Shared address/plan storage is explicit; private) Tj ET
+BT /F1 10 Tf 42 585 Td (preference sharing is refused.) Tj ET
+BT /F1 10 Tf 42 572 Td () Tj ET
+BT /F1 10 Tf 42 559 Td (Forget deletes the live fact and any pending/queued copies in relevant sessions. SQLite secure_delete) Tj ET
+BT /F1 10 Tf 42 546 Td (is enabled. No raw fact values are copied into categorical history, audit logs or idempotency) Tj ET
+BT /F1 10 Tf 42 533 Td (receipts. Tests inspect the complete database dump after a forget and a fresh reopen.) Tj ET
+BT /F1 10 Tf 42 520 Td () Tj ET
+BT /F1 10 Tf 42 507 Td (Appendix A demonstrates three synthetic session dates, separate processes, quiet -> morning) Tj ET
+BT /F1 10 Tf 42 494 Td (replacement, verified past booking recall and forgetting. These dates are simulated application dates.) Tj ET
+BT /F1 10 Tf 42 481 Td (The demonstration file is labelled synthetic evidence and is never reingested as live memory.) Tj ET
+BT /F1 10 Tf 42 468 Td () Tj ET
+BT /F1 10 Tf 42 455 Td (CLI actor arguments are a testing convenience, not authentication. A deployed service needs real) Tj ET
+BT /F1 10 Tf 42 442 Td (authentication and role checks; this local prototype is not suitable for real personal data.) Tj ET
+BT /F1 10 Tf 42 429 Td () Tj ET
+BT /F1 9 Tf 42 27 Td (Page 5 of 14 | Main report: pages 1-10; appendices follow.) Tj ET
+endstream
+endobj
+13 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R >> >> /Contents 12 0 R >>
+endobj
+14 0 obj
+<< /Length 3218 >>
+stream
+BT /F1 9 Tf 42 806 Td (ServiceMate | Group 109 | V02 | DRAFT - pending team verification) Tj ET
+BT /F1 14 Tf 42 780 Td (6. Context, reproducibility and optimisation) Tj ET
+BT /F1 10 Tf 42 754 Td (The context limit is 8192 tokens; 400 are reserved for the reply and 256 for framing. The preflight) Tj ET
+BT /F1 10 Tf 42 741 Td (UTF-8 byte bound is conservative for byte-based tokenizers, not a token measurement. Provider) Tj ET
+BT /F1 10 Tf 42 728 Td (prompt_eval_count and eval_count are logged and checked separately. Oversized current input is) Tj ET
+BT /F1 10 Tf 42 715 Td (rejected instead of silently truncated.) Tj ET
+BT /F1 10 Tf 42 702 Td () Tj ET
+BT /F1 10 Tf 42 689 Td (Window keeps four categorical turns; ranked prioritises consented facts then up to eight turns.) Tj ET
+BT /F1 10 Tf 42 676 Td (Context entries log retention/cuts. First-session model measurements: window query 1: 852 input / 9) Tj ET
+BT /F1 10 Tf 42 663 Td (output tokens; window query 2: 855 input / 9 output tokens; ranked query 1: 908 input / 21 output) Tj ET
+BT /F1 10 Tf 42 650 Td (tokens; ranked query 2: 911 input / 9 output tokens. These measure primary-intent extraction, not) Tj ET
+BT /F1 10 Tf 42 637 Td (generated memory recall. See memory_calls.jsonl.) Tj ET
+BT /F1 10 Tf 42 624 Td () Tj ET
+BT /F1 10 Tf 42 611 Td (The local experiment compares relevance retrieval against recency-only. Future evaluation should) Tj ET
+BT /F1 10 Tf 42 598 Td (compare extractive session summaries and a bounded raw-window baseline, measuring downstream task) Tj ET
+BT /F1 10 Tf 42 585 Td (success and actual provider tokens. Current categorical context loses slot detail and this is a known) Tj ET
+BT /F1 10 Tf 42 572 Td (limitation.) Tj ET
+BT /F1 10 Tf 42 559 Td () Tj ET
+BT /F1 10 Tf 42 546 Td (Optimisation: exact confirmations bypass the model. The 12-case comparison measured model accuracy) Tj ET
+BT /F1 10 Tf 42 533 Td (83.3% versus code 100.0%; p50 162.05ms versus 0.03107ms; routed tokens zero. See routing_calls.jsonl.) Tj ET
+BT /F1 10 Tf 42 520 Td (The deliberately naive model-classifier baseline demonstrates unnecessary inference overhead.) Tj ET
+BT /F1 10 Tf 42 507 Td () Tj ET
+BT /F1 10 Tf 42 494 Td (Monthly scenario: 1000 turns/day x 30 days, 30% confirmations. Measured tokens: before 17829375 input) Tj ET
+BT /F1 10 Tf 42 481 Td (/ 457875 output, after 17170125 / 391125. Assume active/idle power 40W/10W, 8h/day, INR 8/kWh, compute) Tj ET
+BT /F1 10 Tf 42 468 Td (INR 500/month: total INR 519.88 before / 519.78 after. These power/prices/workload assumptions are) Tj ET
+BT /F1 10 Tf 42 455 Td (illustrative, not measured bills.) Tj ET
+BT /F1 10 Tf 42 442 Td () Tj ET
+BT /F1 10 Tf 42 429 Td (Reproducibility: fixed data hash, source/prompt hashes and current source snapshots, model) Tj ET
+BT /F1 10 Tf 42 416 Td (metadata/quantization, batch size, seed, temperatures, token budgets, Python/SQLite versions and wall-) Tj ET
+BT /F1 10 Tf 42 403 Td (time procedure are logged. All final runs need repetition on BITS Prayogshala with genuine) Tj ET
+BT /F1 10 Tf 42 390 Td (verification screenshots.) Tj ET
+BT /F1 10 Tf 42 377 Td () Tj ET
+BT /F1 9 Tf 42 27 Td (Page 6 of 14 | Main report: pages 1-10; appendices follow.) Tj ET
+endstream
+endobj
+15 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R >> >> /Contents 14 0 R >>
+endobj
+16 0 obj
+<< /Length 3252 >>
+stream
+BT /F1 9 Tf 42 806 Td (ServiceMate | Group 109 | V02 | DRAFT - pending team verification) Tj ET
+BT /F1 14 Tf 42 780 Td (7. Model comparison: measured local development run) Tj ET
+BT /F1 10 Tf 42 754 Td (Development comparison run: 8c49facd37674f5aba4caccdb680c09e. Metrics derive from case_result and) Tj ET
+BT /F1 10 Tf 42 741 Td (llm_call rows, 40 cases per model. These measure extraction, not whole-conversation success.) Tj ET
+BT /F1 10 Tf 42 728 Td () Tj ET
+BT /F1 10 Tf 42 715 Td (Strict exact accuracy includes every field and ask; tokens include retries; latency is end-to-end p50.) Tj ET
+BT /F1 10 Tf 42 702 Td (Model metadata records size/quantization.) Tj ET
+BT /F1 10 Tf 42 689 Td () Tj ET
+BT /F1 10 Tf 42 676 Td (llama3.2:latest | compact_v3 | T=0.0 | n=40 | exact 97.5% | actions 97.5% | tokens/case 836.2 | p50) Tj ET
+BT /F1 10 Tf 42 663 Td (319ms) Tj ET
+BT /F1 10 Tf 42 650 Td () Tj ET
+BT /F1 10 Tf 42 637 Td (  Raw exact 92.5%; recovered exact 97.5%; projection and explicit-slot grounding.) Tj ET
+BT /F1 10 Tf 42 624 Td () Tj ET
+BT /F1 10 Tf 42 611 Td (qwen2.5:0.5b | compact_v3 | T=0.0 | n=40 | exact 67.5% | actions 72.5% | tokens/case 875.4 | p50 209ms) Tj ET
+BT /F1 10 Tf 42 598 Td () Tj ET
+BT /F1 10 Tf 42 585 Td (  Raw exact 35.0%; recovered exact 67.5%; projection and explicit-slot grounding.) Tj ET
+BT /F1 10 Tf 42 572 Td () Tj ET
+BT /F1 10 Tf 42 559 Td (Separate validation run b417e660c4be4f17b49702d3283378dd: 24 previously untested paraphrases,) Tj ET
+BT /F1 10 Tf 42 546 Td (including 8 Hinglish.) Tj ET
+BT /F1 10 Tf 42 533 Td () Tj ET
+BT /F1 10 Tf 42 520 Td (llama3.2:latest | compact_v3 | T=0.0 | n=24 | exact 91.7% | actions 91.7% | tokens/case 838.0 | p50) Tj ET
+BT /F1 10 Tf 42 507 Td (693ms) Tj ET
+BT /F1 10 Tf 42 494 Td () Tj ET
+BT /F1 10 Tf 42 481 Td (  Raw exact 83.3%; recovered exact 91.7%; projection and explicit-slot grounding.) Tj ET
+BT /F1 10 Tf 42 468 Td () Tj ET
+BT /F1 10 Tf 42 455 Td (qwen2.5:0.5b | compact_v3 | T=0.0 | n=24 | exact 45.8% | actions 45.8% | tokens/case 883.5 | p50 615ms) Tj ET
+BT /F1 10 Tf 42 442 Td () Tj ET
+BT /F1 10 Tf 42 429 Td (  Raw exact 16.7%; recovered exact 45.8%; projection and explicit-slot grounding.) Tj ET
+BT /F1 10 Tf 42 416 Td () Tj ET
+BT /F1 10 Tf 42 403 Td (Local Ollama has no per-token API invoice, but that does not mean deployment is free. Hardware,) Tj ET
+BT /F1 10 Tf 42 390 Td (electricity and hosting were not measured. Use cost.py only with explicit dated pricing assumptions) Tj ET
+BT /F1 10 Tf 42 377 Td (for an API-priced scenario, or measure local power/time for an energy estimate.) Tj ET
+BT /F1 10 Tf 42 364 Td () Tj ET
+BT /F1 10 Tf 42 351 Td (Choose Llama 3.2 + compact_v3 + temperature 0. Three development repeats yielded 97.5% at T=0 and 100%) Tj ET
+BT /F1 10 Tf 42 338 Td (at T=0.5; retain T=0 conservatively, since only it was checked on separate paraphrases. More examples) Tj ET
+BT /F1 10 Tf 42 325 Td (cost input tokens. Cache/loading and overlapping auxiliary runs confound latency. The small validation) Tj ET
+BT /F1 10 Tf 42 312 Td (set is newly authored, not independently collected. Repeat on Prayogshala.) Tj ET
+BT /F1 10 Tf 42 299 Td () Tj ET
+BT /F1 9 Tf 42 27 Td (Page 7 of 14 | Main report: pages 1-10; appendices follow.) Tj ET
+endstream
+endobj
+17 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R >> >> /Contents 16 0 R >>
+endobj
+18 0 obj
+<< /Length 2368 >>
+stream
+BT /F1 9 Tf 42 806 Td (ServiceMate | Group 109 | V02 | DRAFT - pending team verification) Tj ET
+BT /F1 14 Tf 42 780 Td (8. V02 mixed-language challenge and extra improvement) Tj ET
+BT /F1 10 Tf 42 754 Td (Assigned challenge: at least 30% mixed-language test cases, compared with English versions on token) Tj ET
+BT /F1 10 Tf 42 741 Td (cost and accuracy. The fixed extraction dataset has 40 cases: 12 Hinglish \(30%\), their 12 paired) Tj ET
+BT /F1 10 Tf 42 728 Td (English equivalents and 16 additional hard/coverage cases.) Tj ET
+BT /F1 10 Tf 42 715 Td () Tj ET
+BT /F1 10 Tf 42 702 Td (Code-level handling is in language.py: exact case-insensitive phrase routing recognises haan confirm) Tj ET
+BT /F1 10 Tf 42 689 Td (karo / haan kar do and nahi mat karo / mat karo. The compound edge case haan but change the time does) Tj ET
+BT /F1 10 Tf 42 676 Td (not approve a pending action. These routes avoid an LLM and preserve action-specific confirmation.) Tj ET
+BT /F1 10 Tf 42 663 Td () Tj ET
+BT /F1 10 Tf 42 650 Td (Paired results use only the 12 matched pairs, not the unrelated English-only cases. Token totals) Tj ET
+BT /F1 10 Tf 42 637 Td (include all retries per paired case.) Tj ET
+BT /F1 10 Tf 42 624 Td () Tj ET
+BT /F1 10 Tf 42 611 Td (llama3.2:latest T=0.0; 12 pairs: EN 100.0% / 832.3 tokens; Hinglish 100.0% / 833.8 tokens.) Tj ET
+BT /F1 10 Tf 42 598 Td () Tj ET
+BT /F1 10 Tf 42 585 Td (qwen2.5:0.5b T=0.0; 12 pairs: EN 75.0% / 870.9 tokens; Hinglish 58.3% / 879.5 tokens.) Tj ET
+BT /F1 10 Tf 42 572 Td () Tj ET
+BT /F1 10 Tf 42 559 Td (An additional improvement expires pending confirmation when the session date changes. This prevents) Tj ET
+BT /F1 10 Tf 42 546 Td (approval of a stale quote or availability assumption. The boundary test expects no mutation and a) Tj ET
+BT /F1 10 Tf 42 533 Td (request to resubmit; that code-level check passes. This goes beyond the brief's basic confirmation) Tj ET
+BT /F1 10 Tf 42 520 Td (requirement.) Tj ET
+BT /F1 10 Tf 42 507 Td () Tj ET
+BT /F1 10 Tf 42 494 Td (Remaining challenge evaluation: repeat final runs on Prayogshala, inspect failure cases and add unseen) Tj ET
+BT /F1 10 Tf 42 481 Td (Hinglish paraphrases. These development cases do not establish general multilingual robustness.) Tj ET
+BT /F1 10 Tf 42 468 Td () Tj ET
+BT /F1 9 Tf 42 27 Td (Page 8 of 14 | Main report: pages 1-10; appendices follow.) Tj ET
+endstream
+endobj
+19 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R >> >> /Contents 18 0 R >>
+endobj
+20 0 obj
+<< /Length 2764 >>
+stream
+BT /F1 9 Tf 42 806 Td (ServiceMate | Group 109 | V02 | DRAFT - pending team verification) Tj ET
+BT /F1 14 Tf 42 780 Td (9. Response quality, failures and lessons) Tj ET
+BT /F1 10 Tf 42 754 Td (Automated reply-quality review: 12 structured branch cases, binary anchors 1=criterion absent and) Tj ET
+BT /F1 10 Tf 42 741 Td (5=met; mean scores: grounding 5.0, required_information 5.0, conciseness 5.0, mutation_safety 5.0.) Tj ET
+BT /F1 10 Tf 42 728 Td (Criteria: expected-grounding phrase, required information, <=600-character conciseness and no) Tj ET
+BT /F1 10 Tf 42 715 Td (unconfirmed mutation. These narrow template checks are not human judgements or end-to-end language) Tj ET
+BT /F1 10 Tf 42 702 Td (accuracy. See reply_quality.jsonl; additional human review is recommended.) Tj ET
+BT /F1 10 Tf 42 689 Td () Tj ET
+BT /F1 10 Tf 42 676 Td (Observed model failures: unused scope fields spoiled raw full-slot exact match; some cancellation) Tj ET
+BT /F1 10 Tf 42 663 Td (requests placed the booking ID in the wrong field; malformed/invalid outputs sometimes persisted after) Tj ET
+BT /F1 10 Tf 42 650 Td (repair. The initial smoke and development logs retain these failures. Revised prompts define field) Tj ET
+BT /F1 10 Tf 42 637 Td (use; safe projection clears irrelevant fields, while wrong or missing necessary IDs still trigger) Tj ET
+BT /F1 10 Tf 42 624 Td (clarification.) Tj ET
+BT /F1 10 Tf 42 611 Td () Tj ET
+BT /F1 10 Tf 42 598 Td (Controller failure analysis: a slot can become busy after the initial read. The commit transaction) Tj ET
+BT /F1 10 Tf 42 585 Td (rechecks availability and refuses; tests prove there is no booking for the losing actor. An) Tj ET
+BT /F1 10 Tf 42 572 Td (interrupted response after commit is recovered by the operation receipt, avoiding duplicate mutation.) Tj ET
+BT /F1 10 Tf 42 559 Td () Tj ET
+BT /F1 10 Tf 42 546 Td (Lessons: passing structured tests does not imply language understanding; evaluate both separately.) Tj ET
+BT /F1 10 Tf 42 533 Td (Strong safety may reduce completion when extraction is weak. More prompt examples can raise token use,) Tj ET
+BT /F1 10 Tf 42 520 Td (and retry cost must be included. Byte estimates must never be labelled measured tokens.) Tj ET
+BT /F1 10 Tf 42 507 Td () Tj ET
+BT /F1 10 Tf 42 494 Td (Next: held-out domain utterances, more dependent tasks, better slot carry-over, calibrated memory) Tj ET
+BT /F1 10 Tf 42 481 Td (retrieval, production authentication, duration/capacity rules and repeated latency trials. Human) Tj ET
+BT /F1 10 Tf 42 468 Td (response-quality scoring, final cost optimisation measurement and deployment verification remain open.) Tj ET
+BT /F1 10 Tf 42 455 Td () Tj ET
+BT /F1 9 Tf 42 27 Td (Page 9 of 14 | Main report: pages 1-10; appendices follow.) Tj ET
+endstream
+endobj
+21 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R >> >> /Contents 20 0 R >>
+endobj
+22 0 obj
+<< /Length 2825 >>
+stream
+BT /F1 9 Tf 42 806 Td (ServiceMate | Group 109 | V02 | DRAFT - pending team verification) Tj ET
+BT /F1 14 Tf 42 780 Td (10. Contribution matrix, disclosure and references) Tj ET
+BT /F1 10 Tf 42 754 Td (Actual ownership, commit links, peer reviews and video timestamps are pending. The following rows) Tj ET
+BT /F1 10 Tf 42 741 Td (identify team members only; AI-generated code must not be presented as completed individual student) Tj ET
+BT /F1 10 Tf 42 728 Td (work.) Tj ET
+BT /F1 10 Tf 42 715 Td () Tj ET
+BT /F1 10 Tf 42 702 Td (2025aa05284 | K M HEMALAKSHMI | owned code/test/review: PENDING | commits: PENDING | video time:) Tj ET
+BT /F1 10 Tf 42 689 Td (PENDING) Tj ET
+BT /F1 10 Tf 42 676 Td () Tj ET
+BT /F1 10 Tf 42 663 Td (2025aa05181 | BHASKARA VENKATESH | owned code/test/review: PENDING | commits: PENDING | video time:) Tj ET
+BT /F1 10 Tf 42 650 Td (PENDING) Tj ET
+BT /F1 10 Tf 42 637 Td () Tj ET
+BT /F1 10 Tf 42 624 Td (2025aa05937 | AYAN DEBNATH | owned code/test/review: PENDING | commits: PENDING | video time: PENDING) Tj ET
+BT /F1 10 Tf 42 611 Td () Tj ET
+BT /F1 10 Tf 42 598 Td (2025ab05083 | SUJOY SAHA | owned code/test/review: PENDING | commits: PENDING | video time: PENDING) Tj ET
+BT /F1 10 Tf 42 585 Td () Tj ET
+BT /F1 10 Tf 42 572 Td (AI disclosure: OpenAI Codex generated substantial implementation, tests, benchmark harness,) Tj ET
+BT /F1 10 Tf 42 559 Td (documentation and draft report content, and ran local checks. Team members must inspect, understand,) Tj ET
+BT /F1 10 Tf 42 546 Td (reproduce and meaningfully contribute before claiming ownership. No student contribution, faculty) Tj ET
+BT /F1 10 Tf 42 533 Td (access, Prayogshala result or video participation has been invented.) Tj ET
+BT /F1 10 Tf 42 520 Td () Tj ET
+BT /F1 10 Tf 42 507 Td (References: supplied AIMLCZG521_Group_Assignment_1_RM.docx \(requirements\);) Tj ET
+BT /F1 10 Tf 42 494 Td (https://docs.ollama.com/api/chat \(inference/counts\); https://docs.ollama.com/capabilities/structured-) Tj ET
+BT /F1 10 Tf 42 481 Td (outputs \(JSON schema\); https://docs.python.org/3/library/sqlite3.html \(storage\);) Tj ET
+BT /F1 10 Tf 42 468 Td (https://ollama.com/library/qwen2.5:0.5b \(small-model card\).) Tj ET
+BT /F1 10 Tf 42 455 Td () Tj ET
+BT /F1 10 Tf 42 442 Td (Final readiness: add working GitHub and Stream links on page 1, uploader, authentic contribution) Tj ET
+BT /F1 10 Tf 42 429 Td (evidence and Prayogshala screenshots; resolve the missing calculation formula and any deadline) Tj ET
+BT /F1 10 Tf 42 416 Td (extension; complete remaining evaluation; review the report; tag assignment-1; copy that tagged) Tj ET
+BT /F1 10 Tf 42 403 Td (repository with report.pdf into the correctly named ZIP.) Tj ET
+BT /F1 10 Tf 42 390 Td () Tj ET
+BT /F1 9 Tf 42 27 Td (Page 10 of 14 | Main report: pages 1-10; appendices follow.) Tj ET
+endstream
+endobj
+23 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R >> >> /Contents 22 0 R >>
+endobj
+24 0 obj
+<< /Length 4882 >>
+stream
+BT /F1 9 Tf 42 806 Td (ServiceMate | Group 109 | V02 | DRAFT - pending team verification) Tj ET
+BT /F1 14 Tf 42 780 Td (Appendix A. Actual synthetic console evidence) Tj ET
+BT /F1 10 Tf 42 754 Td (ServiceMate structured integration demonstration \(no LLM calls\).) Tj ET
+BT /F1 10 Tf 42 741 Td (All customer facts below are synthetic. Each CLI turn is a new Python process.) Tj ET
+BT /F1 10 Tf 42 728 Td () Tj ET
+BT /F1 10 Tf 42 715 Td (DATE 2027-01-05 | SESSION S1 | INPUT {"requests": [{"action": "book", "resource": "R1", "date":) Tj ET
+BT /F1 10 Tf 42 702 Td ("2027-01-06", "time": "10:00", "record": "", "key": "", "value": "", "scope": ""}]}) Tj ET
+BT /F1 10 Tf 42 689 Td (ServiceMate | synthetic-only | domain=office | variant=None) Tj ET
+BT /F1 10 Tf 42 676 Td (ServiceMate: Confirm with yes/no: {"action": "book", "resource": "R1", "date": "2027-01-06", "time":) Tj ET
+BT /F1 10 Tf 42 663 Td ("10:00"}) Tj ET
+BT /F1 10 Tf 42 650 Td () Tj ET
+BT /F1 10 Tf 42 637 Td (DATE 2027-01-05 | SESSION S1 | INPUT yes) Tj ET
+BT /F1 10 Tf 42 624 Td (ServiceMate | synthetic-only | domain=office | variant=None) Tj ET
+BT /F1 10 Tf 42 611 Td (ServiceMate: Tool confirmed: {"created": "B6b4c7238bd", "kind": "booking"}) Tj ET
+BT /F1 10 Tf 42 598 Td () Tj ET
+BT /F1 10 Tf 42 585 Td (DATE 2027-01-05 | SESSION S1 | INPUT {"requests": [{"action": "remember", "resource": "", "date": "",) Tj ET
+BT /F1 10 Tf 42 572 Td ("time": "", "record": "", "key": "preference", "value": "quiet", "scope": ""}]}) Tj ET
+BT /F1 10 Tf 42 559 Td (ServiceMate | synthetic-only | domain=office | variant=None) Tj ET
+BT /F1 10 Tf 42 546 Td (ServiceMate: Confirm with yes/no: {"action": "remember", "key": "preference", "value": "quiet"}) Tj ET
+BT /F1 10 Tf 42 533 Td () Tj ET
+BT /F1 10 Tf 42 520 Td (DATE 2027-01-05 | SESSION S1 | INPUT yes) Tj ET
+BT /F1 10 Tf 42 507 Td (ServiceMate | synthetic-only | domain=office | variant=None) Tj ET
+BT /F1 10 Tf 42 494 Td (ServiceMate: Tool confirmed: {"saved": "preference", "scope": "private"}) Tj ET
+BT /F1 10 Tf 42 481 Td () Tj ET
+BT /F1 10 Tf 42 468 Td (DATE 2027-01-06 | SESSION S2 | INPUT {"requests": [{"action": "recall", "resource": "", "date": "",) Tj ET
+BT /F1 10 Tf 42 455 Td ("time": "", "record": "", "key": "", "value": "", "scope": ""}]}) Tj ET
+BT /F1 10 Tf 42 442 Td (ServiceMate | synthetic-only | domain=office | variant=None) Tj ET
+BT /F1 10 Tf 42 429 Td (ServiceMate: {"facts": [{"owner": "person-1", "key": "preference", "value": "quiet", "updated":) Tj ET
+BT /F1 10 Tf 42 416 Td ("2027-01-05"}], "events": [{"date": "2027-01-05", "kind": "book", "record": "B6b4c7238bd"}]}) Tj ET
+BT /F1 10 Tf 42 403 Td () Tj ET
+BT /F1 10 Tf 42 390 Td (DATE 2027-01-06 | SESSION S2 | INPUT {"requests": [{"action": "remember", "resource": "", "date": "",) Tj ET
+BT /F1 10 Tf 42 377 Td ("time": "", "record": "", "key": "preference", "value": "morning", "scope": ""}]}) Tj ET
+BT /F1 10 Tf 42 364 Td (ServiceMate | synthetic-only | domain=office | variant=None) Tj ET
+BT /F1 10 Tf 42 351 Td (ServiceMate: Confirm with yes/no: {"action": "remember", "key": "preference", "value": "morning"}) Tj ET
+BT /F1 10 Tf 42 338 Td () Tj ET
+BT /F1 10 Tf 42 325 Td (DATE 2027-01-06 | SESSION S2 | INPUT yes) Tj ET
+BT /F1 10 Tf 42 312 Td (ServiceMate | synthetic-only | domain=office | variant=None) Tj ET
+BT /F1 10 Tf 42 299 Td (ServiceMate: Tool confirmed: {"saved": "preference", "scope": "private"}) Tj ET
+BT /F1 10 Tf 42 286 Td () Tj ET
+BT /F1 10 Tf 42 273 Td (DATE 2027-01-07 | SESSION S3 | INPUT {"requests": [{"action": "recall", "resource": "", "date": "",) Tj ET
+BT /F1 10 Tf 42 260 Td ("time": "", "record": "", "key": "", "value": "", "scope": ""}]}) Tj ET
+BT /F1 10 Tf 42 247 Td (ServiceMate | synthetic-only | domain=office | variant=None) Tj ET
+BT /F1 10 Tf 42 234 Td (ServiceMate: {"facts": [{"owner": "person-1", "key": "preference", "value": "morning", "updated":) Tj ET
+BT /F1 10 Tf 42 221 Td ("2027-01-06"}], "events": [{"date": "2027-01-05", "kind": "book", "record": "B6b4c7238bd"}]}) Tj ET
+BT /F1 10 Tf 42 208 Td () Tj ET
+BT /F1 10 Tf 42 195 Td (DATE 2027-01-07 | SESSION S3 | INPUT {"requests": [{"action": "forget", "resource": "", "date": "",) Tj ET
+BT /F1 10 Tf 42 182 Td ("time": "", "record": "", "key": "preference", "value": "", "scope": ""}]}) Tj ET
+BT /F1 10 Tf 42 169 Td (ServiceMate | synthetic-only | domain=office | variant=None) Tj ET
+BT /F1 10 Tf 42 156 Td (ServiceMate: Confirm with yes/no: {"action": "forget", "key": "preference"}) Tj ET
+BT /F1 10 Tf 42 143 Td () Tj ET
+BT /F1 10 Tf 42 130 Td (DATE 2027-01-07 | SESSION S3 | INPUT yes) Tj ET
+BT /F1 10 Tf 42 117 Td (ServiceMate | synthetic-only | domain=office | variant=None) Tj ET
+BT /F1 10 Tf 42 104 Td (ServiceMate: Tool confirmed: {"forgotten": "preference"}) Tj ET
+BT /F1 10 Tf 42 91 Td () Tj ET
+BT /F1 9 Tf 42 27 Td (Page 11 of 14 | Main report: pages 1-10; appendices follow.) Tj ET
+endstream
+endobj
+25 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R >> >> /Contents 24 0 R >>
+endobj
+26 0 obj
+<< /Length 928 >>
+stream
+BT /F1 9 Tf 42 806 Td (ServiceMate | Group 109 | V02 | DRAFT - pending team verification) Tj ET
+BT /F1 14 Tf 42 780 Td (Appendix A. Actual synthetic console evidence) Tj ET
+BT /F1 10 Tf 42 754 Td (DATE 2027-01-07 | SESSION S3 | INPUT {"requests": [{"action": "recall", "resource": "", "date": "",) Tj ET
+BT /F1 10 Tf 42 741 Td ("time": "", "record": "", "key": "", "value": "", "scope": ""}]}) Tj ET
+BT /F1 10 Tf 42 728 Td (ServiceMate | synthetic-only | domain=office | variant=None) Tj ET
+BT /F1 10 Tf 42 715 Td (ServiceMate: {"facts": [], "events": [{"date": "2027-01-05", "kind": "book", "record":) Tj ET
+BT /F1 10 Tf 42 702 Td ("B6b4c7238bd"}]}) Tj ET
+BT /F1 10 Tf 42 689 Td () Tj ET
+BT /F1 10 Tf 42 676 Td (FAILURE RECOVERY: forced transient failure, then successful status read.) Tj ET
+BT /F1 10 Tf 42 663 Td ({"records": []}) Tj ET
+BT /F1 9 Tf 42 27 Td (Page 12 of 14 | Main report: pages 1-10; appendices follow.) Tj ET
+endstream
+endobj
+27 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R >> >> /Contents 26 0 R >>
+endobj
+28 0 obj
+<< /Length 4458 >>
+stream
+BT /F1 9 Tf 42 806 Td (ServiceMate | Group 109 | V02 | DRAFT - pending team verification) Tj ET
+BT /F1 14 Tf 42 780 Td (Appendix A2. Actual natural-language model-to-tool run) Tj ET
+BT /F1 10 Tf 42 754 Td (Genuine natural-language demo; local Ollama; all customer facts synthetic.) Tj ET
+BT /F1 10 Tf 42 741 Td (Every CLI command starts a fresh Python process. Replies recorded unchanged.) Tj ET
+BT /F1 10 Tf 42 728 Td () Tj ET
+BT /F1 10 Tf 42 715 Td (DATE 2027-01-05 | S1 | INPUT Book R1 on 2027-01-06 at 10:00.) Tj ET
+BT /F1 10 Tf 42 702 Td (ServiceMate | synthetic-only | domain=office | variant=V02) Tj ET
+BT /F1 10 Tf 42 689 Td (ServiceMate: Confirm with yes/no: {"action": "book", "resource": "R1", "date": "2027-01-06", "time":) Tj ET
+BT /F1 10 Tf 42 676 Td ("10:00"}) Tj ET
+BT /F1 10 Tf 42 663 Td () Tj ET
+BT /F1 10 Tf 42 650 Td (DATE 2027-01-05 | S1 | INPUT haan confirm karo) Tj ET
+BT /F1 10 Tf 42 637 Td (ServiceMate | synthetic-only | domain=office | variant=V02) Tj ET
+BT /F1 10 Tf 42 624 Td (ServiceMate: Tool confirmed: {"created": "B98bf64f1d6", "kind": "booking"}) Tj ET
+BT /F1 10 Tf 42 611 Td () Tj ET
+BT /F1 10 Tf 42 598 Td (DATE 2027-01-05 | S1 | INPUT Remember my preference is quiet.) Tj ET
+BT /F1 10 Tf 42 585 Td (ServiceMate | synthetic-only | domain=office | variant=V02) Tj ET
+BT /F1 10 Tf 42 572 Td (ServiceMate: Confirm with yes/no: {"action": "remember", "key": "preference", "value": "quiet",) Tj ET
+BT /F1 10 Tf 42 559 Td ("scope": "private"}) Tj ET
+BT /F1 10 Tf 42 546 Td () Tj ET
+BT /F1 10 Tf 42 533 Td (DATE 2027-01-05 | S1 | INPUT yes) Tj ET
+BT /F1 10 Tf 42 520 Td (ServiceMate | synthetic-only | domain=office | variant=V02) Tj ET
+BT /F1 10 Tf 42 507 Td (ServiceMate: Tool confirmed: {"saved": "preference", "scope": "private"}) Tj ET
+BT /F1 10 Tf 42 494 Td () Tj ET
+BT /F1 10 Tf 42 481 Td (DATE 2027-01-06 | S2 | INPUT What do you remember about me?) Tj ET
+BT /F1 10 Tf 42 468 Td (ServiceMate | synthetic-only | domain=office | variant=V02) Tj ET
+BT /F1 10 Tf 42 455 Td (ServiceMate: {"facts": [{"owner": "person-1", "key": "preference", "value": "quiet", "updated":) Tj ET
+BT /F1 10 Tf 42 442 Td ("2027-01-05"}], "events": [{"date": "2027-01-05", "kind": "book", "record": "B98bf64f1d6"}]}) Tj ET
+BT /F1 10 Tf 42 429 Td () Tj ET
+BT /F1 10 Tf 42 416 Td (DATE 2027-01-06 | S2 | INPUT Remember my preference is morning.) Tj ET
+BT /F1 10 Tf 42 403 Td (ServiceMate | synthetic-only | domain=office | variant=V02) Tj ET
+BT /F1 10 Tf 42 390 Td (ServiceMate: Confirm with yes/no: {"action": "remember", "key": "preference", "value": "morning",) Tj ET
+BT /F1 10 Tf 42 377 Td ("scope": "private"}) Tj ET
+BT /F1 10 Tf 42 364 Td () Tj ET
+BT /F1 10 Tf 42 351 Td (DATE 2027-01-06 | S2 | INPUT yes) Tj ET
+BT /F1 10 Tf 42 338 Td (ServiceMate | synthetic-only | domain=office | variant=V02) Tj ET
+BT /F1 10 Tf 42 325 Td (ServiceMate: Tool confirmed: {"saved": "preference", "scope": "private"}) Tj ET
+BT /F1 10 Tf 42 312 Td () Tj ET
+BT /F1 10 Tf 42 299 Td (DATE 2027-01-07 | S3 | INPUT Mere baare mein kya yaad hai?) Tj ET
+BT /F1 10 Tf 42 286 Td (ServiceMate | synthetic-only | domain=office | variant=V02) Tj ET
+BT /F1 10 Tf 42 273 Td (ServiceMate: {"facts": [{"owner": "person-1", "key": "preference", "value": "morning", "updated":) Tj ET
+BT /F1 10 Tf 42 260 Td ("2027-01-06"}], "events": [{"date": "2027-01-05", "kind": "book", "record": "B98bf64f1d6"}]}) Tj ET
+BT /F1 10 Tf 42 247 Td () Tj ET
+BT /F1 10 Tf 42 234 Td (DATE 2027-01-07 | S3 | INPUT Forget my preference.) Tj ET
+BT /F1 10 Tf 42 221 Td (ServiceMate | synthetic-only | domain=office | variant=V02) Tj ET
+BT /F1 10 Tf 42 208 Td (ServiceMate: Confirm with yes/no: {"action": "forget", "key": "preference", "scope": "private"}) Tj ET
+BT /F1 10 Tf 42 195 Td () Tj ET
+BT /F1 10 Tf 42 182 Td (DATE 2027-01-07 | S3 | INPUT yes) Tj ET
+BT /F1 10 Tf 42 169 Td (ServiceMate | synthetic-only | domain=office | variant=V02) Tj ET
+BT /F1 10 Tf 42 156 Td (ServiceMate: Tool confirmed: {"forgotten": "preference"}) Tj ET
+BT /F1 10 Tf 42 143 Td () Tj ET
+BT /F1 10 Tf 42 130 Td (DATE 2027-01-07 | S3 | INPUT What do you remember about me?) Tj ET
+BT /F1 10 Tf 42 117 Td (ServiceMate | synthetic-only | domain=office | variant=V02) Tj ET
+BT /F1 10 Tf 42 104 Td (ServiceMate: {"facts": [], "events": [{"date": "2027-01-05", "kind": "book", "record":) Tj ET
+BT /F1 10 Tf 42 91 Td ("B98bf64f1d6"}]}) Tj ET
+BT /F1 9 Tf 42 27 Td (Page 13 of 14 | Main report: pages 1-10; appendices follow.) Tj ET
+endstream
+endobj
+29 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R >> >> /Contents 28 0 R >>
+endobj
+30 0 obj
+<< /Length 2126 >>
+stream
+BT /F1 9 Tf 42 806 Td (ServiceMate | Group 109 | V02 | DRAFT - pending team verification) Tj ET
+BT /F1 14 Tf 42 780 Td (Appendix B. Architecture diagram) Tj ET
+0.16 0.35 0.58 RG 1.2 w 40 650 140 65 re S
+BT /F1 9 Tf 48 697 Td (sm.cli.main\(\)) Tj ET
+BT /F1 9 Tf 48 683 Td (English / Hinglish) Tj ET
+BT /F1 9 Tf 48 669 Td (synthetic user input) Tj ET
+0.16 0.35 0.58 RG 1.2 w 220 650 165 65 re S
+BT /F1 9 Tf 228 697 Td (sm.agent.Agent.turn\(\)) Tj ET
+BT /F1 9 Tf 228 683 Td (language.confirmation\(\)) Tj ET
+BT /F1 9 Tf 228 669 Td (saved pending action) Tj ET
+0.16 0.35 0.58 RG 1.2 w 425 650 135 65 re S
+BT /F1 9 Tf 433 697 Td (sm.nlu.Model.extract\(\)) Tj ET
+BT /F1 9 Tf 433 683 Td (local Ollama) Tj ET
+BT /F1 9 Tf 433 669 Td (JSON -> checks) Tj ET
+0.16 0.35 0.58 RG 1.2 w 220 490 165 80 re S
+BT /F1 9 Tf 228 552 Td (Agent.run_queue\(\)) Tj ET
+BT /F1 9 Tf 228 538 Td (Agent.call\(\)) Tj ET
+BT /F1 9 Tf 228 524 Td (validated allowlist) Tj ET
+BT /F1 9 Tf 228 510 Td (confirmed mutation) Tj ET
+0.16 0.35 0.58 RG 1.2 w 425 475 135 110 re S
+BT /F1 9 Tf 433 567 Td (sm.storage.Store) Tj ET
+BT /F1 9 Tf 433 553 Td (+ sm.memory mixin) Tj ET
+BT /F1 9 Tf 433 539 Td (resources, receipts) Tj ET
+BT /F1 9 Tf 433 525 Td (states, facts, events) Tj ET
+BT /F1 9 Tf 433 511 Td (account/person scope) Tj ET
+0.16 0.35 0.58 RG 1.2 w 40 490 140 80 re S
+BT /F1 9 Tf 48 552 Td (Audit.log\(\) -> JSONL) Tj ET
+BT /F1 9 Tf 48 538 Td (counts, timing, tokens) Tj ET
+BT /F1 9 Tf 48 524 Td (no raw personal facts) Tj ET
+BT /F1 9 Tf 48 510 Td (separate evidence files) Tj ET
+180 682 m 220 682 l S
+215 679 m 220 682 l 215 685 l S
+385 682 m 425 682 l S
+420 679 m 425 682 l 420 685 l S
+303 650 m 303 570 l S
+300 575 m 303 570 l 306 575 l S
+385 530 m 425 530 l S
+420 527 m 425 530 l 420 533 l S
+220 530 m 180 530 l S
+185 527 m 180 530 l 185 533 l S
+BT /F1 10 Tf 42 425 Td (Figure 1. Implementation in sm/; servicemate.py is the CLI/public facade.) Tj ET
+BT /F1 10 Tf 42 405 Td (Model understanding; deterministic reactive planning; database-backed consent and memory.) Tj ET
+BT /F1 9 Tf 42 27 Td (Page 14 of 14 | Main report: pages 1-10; appendices follow.) Tj ET
+endstream
+endobj
+31 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R >> >> /Contents 30 0 R >>
+endobj
+xref
+0 32
+0000000000 65535 f 
+0000000015 00000 n 
+0000000064 00000 n 
+0000000211 00000 n 
+0000000281 00000 n 
+0000002767 00000 n 
+0000002893 00000 n 
+0000005685 00000 n 
+0000005811 00000 n 
+0000009100 00000 n 
+0000009226 00000 n 
+0000011977 00000 n 
+0000012105 00000 n 
+0000014952 00000 n 
+0000015080 00000 n 
+0000018351 00000 n 
+0000018479 00000 n 
+0000021784 00000 n 
+0000021912 00000 n 
+0000024333 00000 n 
+0000024461 00000 n 
+0000027278 00000 n 
+0000027406 00000 n 
+0000030284 00000 n 
+0000030412 00000 n 
+0000035347 00000 n 
+0000035475 00000 n 
+0000036455 00000 n 
+0000036583 00000 n 
+0000041094 00000 n 
+0000041222 00000 n 
+0000043401 00000 n 
+trailer
+<< /Size 32 /Root 1 0 R >>
+startxref
+43529
+%%EOF
