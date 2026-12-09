@@ -1,4 +1,4 @@
- qimport copy
+import copy
 import json
 import subprocess
 import sys
